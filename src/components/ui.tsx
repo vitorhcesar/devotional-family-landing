@@ -43,21 +43,17 @@ export function Lead({ children, className }: { children: ReactNode; className?:
 }
 
 const sealTones = {
-  coral: "bg-coral-deep text-white",
-  royal: "bg-royal-deep text-white",
-  leaf: "bg-leaf-deep text-white",
+  blue: "bg-blue-deep text-white",
+  sky: "bg-sky text-blue-deep",
   sun: "bg-sun text-ink",
-  tangerine: "bg-tangerine text-ink",
-  blush: "bg-blush text-ink",
-  mist: "bg-mist text-ink",
-  mint: "bg-mint text-ink",
   butter: "bg-butter text-ink",
-  peach: "bg-peach text-ink",
+  ink: "bg-ink text-white",
+  white: "bg-white text-ink",
 } as const;
 
 export type SealTone = keyof typeof sealTones;
 
-export function Seal({ children, tone = "royal" }: { children: ReactNode; tone?: SealTone }) {
+export function Seal({ children, tone = "blue" }: { children: ReactNode; tone?: SealTone }) {
   return (
     <li className={cn("inline-flex max-w-full items-center rounded-full px-4 py-2 text-left text-sm font-bold leading-snug sm:text-base", sealTones[tone])}>
       {children}
@@ -68,26 +64,18 @@ export function Seal({ children, tone = "royal" }: { children: ReactNode; tone?:
 export function BuyLink({
   children,
   className,
-  variant = "coral",
   size = "lg",
   pulse = false,
 }: {
   children: ReactNode;
   className?: string;
-  variant?: "coral" | "sun";
   size?: "lg" | "md";
   pulse?: boolean;
 }) {
   return (
     <a
       href={CHECKOUT_URL}
-      className={cn(
-        "btn-cta",
-        variant === "sun" && "btn-cta-sun",
-        size === "md" && "btn-cta-md",
-        pulse && "btn-cta-pulse",
-        className,
-      )}
+      className={cn("btn-cta", size === "md" && "btn-cta-md", pulse && "btn-cta-pulse", className)}
     >
       <span>{children}</span>
       <svg
@@ -107,7 +95,7 @@ export function BuyLink({
   );
 }
 
-export function PriceLine({ tone = "cream" }: { tone?: "cream" | "inverse" }) {
+export function PriceLine({ tone = "default" }: { tone?: "default" | "inverse" }) {
   if (PRICE == null) return null;
   const current = formatBRL(PRICE);
   const from = PRICE_FROM != null && PRICE_FROM !== PRICE ? formatBRL(PRICE_FROM) : null;
@@ -135,7 +123,7 @@ export function PriceStack() {
   return (
     <p className="flex flex-col items-center gap-2">
       {from ? <span className="text-xl font-semibold text-muted line-through decoration-2">De {from}</span> : null}
-      <span className="text-5xl font-extrabold tracking-tight text-coral-deep sm:text-6xl">Por {current}</span>
+      <span className="text-5xl font-extrabold tracking-tight text-blue-deep sm:text-6xl">Por {current}</span>
     </p>
   );
 }

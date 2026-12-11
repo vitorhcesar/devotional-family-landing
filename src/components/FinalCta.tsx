@@ -1,11 +1,11 @@
 import { copy } from "../content/landing";
 import { BuyLink, PriceLine, Seal, Title } from "./ui";
 
-const tones = ["royal", "sun"] as const;
+const tones = ["white", "sun"] as const;
 
 export function FinalCta() {
   return (
-    <section id="comecar" aria-labelledby="final-titulo" className="relative overflow-hidden bg-coral-deep px-5 py-20 text-white sm:px-8 md:py-28">
+    <section id="comecar" aria-labelledby="final-titulo" className="relative overflow-hidden bg-blue-deep px-5 py-20 text-white sm:px-8 md:py-28">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <span className="drift absolute left-[5%] top-8 size-3 rounded-full bg-sun" />
         <span className="drift absolute right-[6%] top-12 size-4 rounded-full bg-white" />
@@ -18,13 +18,13 @@ export function FinalCta() {
         </Title>
         <p className="mt-6 max-w-2xl text-pretty text-xl leading-relaxed sm:text-2xl">{copy.finalCta.text}</p>
         <div className="mt-8 w-full">
-          <BuyLink variant="sun">{copy.finalCta.cta}</BuyLink>
+          <BuyLink>{copy.finalCta.cta}</BuyLink>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
           <PriceLine tone="inverse" />
           <ul className="flex flex-wrap justify-center gap-2">
             {copy.finalCta.after.map((item, index) => (
-              <Seal key={item} tone={tones[index] ?? "sun"}>
+              <Seal key={item} tone={tones[index] ?? "white"}>
                 {item}
               </Seal>
             ))}

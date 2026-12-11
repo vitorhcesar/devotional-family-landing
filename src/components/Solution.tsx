@@ -3,14 +3,14 @@ import { IconCheck, IconFamily, IconPalette } from "./Icons";
 import { Lead, Section, Title } from "./ui";
 
 const tones = [
-  { wrap: "bg-royal-deep text-white", icon: IconCheck },
-  { wrap: "bg-coral-deep text-white", icon: IconPalette },
-  { wrap: "bg-leaf-deep text-white", icon: IconFamily },
+  { wrap: "bg-blue-deep text-white", icon: IconCheck },
+  { wrap: "bg-sun text-ink", icon: IconPalette },
+  { wrap: "bg-ink text-white", icon: IconFamily },
 ];
 
 export function Solution() {
   return (
-    <Section id="o-que-e" className="bg-mist/70" labelledBy="solucao-titulo">
+    <Section id="o-que-e" className="bg-sky" labelledBy="solucao-titulo">
       <Title id="solucao-titulo">{copy.solution.title}</Title>
       <Lead>{copy.solution.text}</Lead>
       <ul className="mt-12 flex flex-wrap justify-center gap-4">

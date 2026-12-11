@@ -62,7 +62,7 @@ export function Gallery({ shots, className }: { shots: readonly Shot[]; classNam
         className="text-ink"
       >
         {active ? (
-          <div className="rounded-[1.5rem] bg-cream p-3 shadow-2xl sm:p-4">
+          <div className="rounded-[1.5rem] bg-sky p-3 shadow-2xl sm:p-4">
             <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
               <div className="flex gap-2">
                 <button
@@ -84,7 +84,7 @@ export function Gallery({ shots, className }: { shots: readonly Shot[]; classNam
               </div>
               <button
                 type="button"
-                className="min-h-11 rounded-full bg-ink px-4 font-bold text-cream"
+                className="min-h-11 rounded-full bg-ink px-4 font-bold text-white"
                 onClick={() => dialogRef.current?.close()}
               >
                 Fechar
