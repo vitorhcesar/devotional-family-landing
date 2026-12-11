@@ -30,7 +30,7 @@ export function Offer() {
             <PriceStack />
           </div>
           <p className="mt-4 text-center text-lg font-bold text-ink">{copy.offer.note}</p>
-          <div className="mt-8 flex flex-col items-center gap-4">
+          <div className="mt-8 flex w-full flex-col items-center gap-4">
             <BuyLink>{copy.offer.cta}</BuyLink>
             <p className="rounded-full bg-mint px-4 py-2 text-base font-extrabold text-leaf-deep">{copy.offer.guarantee}</p>
           </div>

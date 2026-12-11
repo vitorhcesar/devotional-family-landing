@@ -17,7 +17,7 @@ export function FinalCta() {
           {copy.finalCta.title}
         </Title>
         <p className="mt-6 max-w-2xl text-pretty text-xl leading-relaxed sm:text-2xl">{copy.finalCta.text}</p>
-        <div className="mt-8">
+        <div className="mt-8 w-full">
           <BuyLink variant="sun">{copy.finalCta.cta}</BuyLink>
         </div>
         <div className="mt-6 flex flex-wrap items-center justify-center gap-2">

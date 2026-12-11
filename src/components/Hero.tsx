@@ -6,7 +6,7 @@ const afterTones = ["royal", "sun"] as const;
 
 export function Hero() {
   return (
-    <section id="topo" className="relative overflow-hidden px-5 pb-16 pt-10 sm:px-8 md:pb-24 md:pt-16">
+    <section id="topo" className="relative overflow-hidden px-5 pb-12 pt-6 sm:px-8 md:pb-24 md:pt-16">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <span className="drift absolute left-[4%] top-8 size-3 rounded-full bg-coral" />
         <span className="drift absolute right-[6%] top-10 size-4 rounded-full bg-royal" style={{ animationDelay: "0.6s" }} />
@@ -14,7 +14,7 @@ export function Hero() {
         <span className="drift absolute left-[3%] top-36 size-2 rounded-full bg-tangerine" />
       </div>
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
         <div className="text-center lg:text-left">
           <ul className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
             {copy.hero.seals.map((seal, index) => (
@@ -24,16 +24,16 @@ export function Hero() {
             ))}
           </ul>
 
-          <h1 className="mt-6 text-balance text-[2.35rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl lg:text-[3.4rem]">
+          <h1 className="mt-4 text-balance text-[2.05rem] font-extrabold leading-[1.02] tracking-tight sm:mt-6 sm:text-5xl sm:leading-[1.05] lg:text-[3.4rem]">
             {copy.hero.headline}
           </h1>
 
-          <p className="mx-auto mt-6 max-w-xl text-pretty text-lg leading-relaxed text-muted sm:text-xl lg:mx-0">
+          <p className="mx-auto mt-4 max-w-xl text-pretty text-base leading-snug text-muted sm:mt-6 sm:text-xl sm:leading-relaxed lg:mx-0">
             {copy.hero.sub}
           </p>
 
-          <div className="mt-8 flex flex-col items-center gap-5 lg:items-start">
-            <BuyLink>{copy.hero.cta}</BuyLink>
+          <div className="mt-5 flex w-full flex-col items-center gap-4 sm:mt-8 sm:gap-5 lg:items-start">
+            <BuyLink pulse>{copy.hero.cta}</BuyLink>
             <div className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
               <PriceLine />
               <ul className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
@@ -47,22 +47,23 @@ export function Hero() {
           </div>
         </div>
 
-        <figure className="relative mx-auto w-full max-w-md">
+        <figure className="relative mx-auto w-full max-w-[36rem] lg:max-w-[34rem]">
           <div
             aria-hidden="true"
-            className="absolute -inset-6 -z-10 rounded-[3rem] bg-gradient-to-br from-coral/25 via-sun/40 to-royal/25 blur-2xl"
+            className="pointer-events-none absolute inset-x-[6%] top-[10%] -z-10 h-[72%] rounded-full bg-[radial-gradient(circle,rgba(245,197,24,0.55),rgba(241,59,74,0.28)_40%,rgba(30,122,223,0.16)_66%,transparent_76%)] blur-2xl"
           />
-          <img
-            src="/images/capa-960.webp"
-            srcSet="/images/capa-640.webp 640w, /images/capa-960.webp 960w, /images/capa-1280.webp 1280w"
-            sizes="(min-width: 1024px) 420px, 86vw"
-            width={960}
-            height={1280}
-            alt="Capa do e-book Devocional Family, de Rayssa Pires. Ilustração de Jesus pintando com uma família."
-            fetchPriority="high"
-            decoding="async"
-            className="float w-full rounded-[1.8rem] shadow-[0_24px_50px_rgba(28,36,51,0.16)]"
-          />
+          <picture>
+            <source srcSet="/assets/livro-3d.webp" type="image/webp" />
+            <img
+              src="/assets/livro-3d.png"
+              width={900}
+              height={1406}
+              alt="Mockup 3D do e-book Devocional Family, de Rayssa Pires. A capa mostra Jesus pintando com uma família."
+              fetchPriority="high"
+              decoding="async"
+              className="float mx-auto h-auto w-full"
+            />
+          </picture>
         </figure>
       </div>
     </section>
