@@ -69,27 +69,40 @@ export function BuyLink({
   children,
   className,
   variant = "coral",
+  size = "lg",
+  pulse = false,
 }: {
   children: ReactNode;
   className?: string;
   variant?: "coral" | "sun";
+  size?: "lg" | "md";
+  pulse?: boolean;
 }) {
-  const styles =
-    variant === "sun"
-      ? "bg-sun text-ink shadow-[0_12px_28px_rgba(28,36,51,0.14)]"
-      : "bg-coral-deep text-white shadow-[0_12px_28px_rgba(196,30,48,0.28)]";
-
   return (
     <a
       href={CHECKOUT_URL}
       className={cn(
-        "inline-flex min-h-14 w-full items-center justify-center rounded-full px-7 py-3 text-center text-lg font-bold leading-tight sm:w-auto",
-        "transition-transform hover:-translate-y-0.5 motion-reduce:transition-none motion-reduce:hover:translate-y-0",
-        styles,
+        "btn-cta",
+        variant === "sun" && "btn-cta-sun",
+        size === "md" && "btn-cta-md",
+        pulse && "btn-cta-pulse",
         className,
       )}
     >
-      {children}
+      <span>{children}</span>
+      <svg
+        aria-hidden="true"
+        width={size === "md" ? 18 : 22}
+        height={size === "md" ? 18 : 22}
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      >
+        <path d="M5 12h14M13 6l6 6-6 6" />
+      </svg>
     </a>
   );
 }

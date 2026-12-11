@@ -48,7 +48,7 @@ export function Header() {
         </nav>
 
         <div className="hidden xl:block">
-          <BuyLink className="whitespace-nowrap px-5 text-sm">{copy.hero.cta}</BuyLink>
+          <BuyLink size="md" className="whitespace-nowrap">{copy.hero.cta}</BuyLink>
         </div>
 
         <button
