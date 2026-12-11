@@ -3,10 +3,10 @@ import { IconClock, IconHome, IconScreen, IconSpark } from "./Icons";
 import { Section, Title } from "./ui";
 
 const cards = [
-  { icon: IconClock, wrap: "bg-blush", badge: "bg-coral-deep text-white" },
-  { icon: IconSpark, wrap: "bg-butter", badge: "bg-tangerine text-ink" },
-  { icon: IconHome, wrap: "bg-mist", badge: "bg-royal-deep text-white" },
-  { icon: IconScreen, wrap: "bg-mint", badge: "bg-leaf-deep text-white" },
+  { icon: IconClock, wrap: "bg-sky", badge: "bg-blue-deep text-white" },
+  { icon: IconSpark, wrap: "bg-butter", badge: "bg-ink text-white" },
+  { icon: IconHome, wrap: "bg-sky", badge: "bg-sun text-ink" },
+  { icon: IconScreen, wrap: "bg-butter", badge: "bg-blue text-white" },
 ];
 
 export function Pains() {

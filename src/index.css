@@ -2,22 +2,14 @@
 
 @theme {
   --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --color-cream: #fff8ef;
-  --color-ink: #1c2433;
-  --color-muted: #3e4b60;
-  --color-royal: #1e7adf;
-  --color-royal-deep: #0e5ebe;
-  --color-coral: #f13b4a;
-  --color-coral-deep: #c41e30;
-  --color-leaf: #14915a;
-  --color-leaf-deep: #0e7a48;
-  --color-sun: #f5c518;
-  --color-tangerine: #fc8430;
-  --color-blush: #ffe8ea;
-  --color-mist: #e7f2ff;
-  --color-mint: #e5f8ee;
-  --color-butter: #fff4cc;
-  --color-peach: #fff0e4;
+  --color-paper: #ffffff;
+  --color-ink: #101820;
+  --color-muted: #24344d;
+  --color-blue: #1565d8;
+  --color-blue-deep: #0c4cb5;
+  --color-sky: #e7f2ff;
+  --color-sun: #ffd400;
+  --color-butter: #fff3b0;
 }
 
 html {
@@ -33,12 +25,10 @@ html {
 body {
   margin: 0;
   min-height: 100vh;
-  background-color: var(--color-cream);
+  background-color: var(--color-paper);
   background-image:
-    radial-gradient(circle at 8% 6%, rgba(241, 59, 74, 0.14), transparent 22%),
-    radial-gradient(circle at 96% 0%, rgba(30, 122, 223, 0.14), transparent 20%),
-    radial-gradient(circle at 100% 46%, rgba(245, 197, 24, 0.18), transparent 16%),
-    radial-gradient(circle at 0% 72%, rgba(20, 145, 90, 0.1), transparent 18%);
+    radial-gradient(circle at 100% 0%, rgba(255, 212, 0, 0.42), transparent 28%),
+    radial-gradient(circle at 0% 88%, rgba(21, 101, 216, 0.14), transparent 32%);
   color: var(--color-ink);
   font-family: var(--font-sans);
   text-rendering: optimizeLegibility;
@@ -49,14 +39,14 @@ body {
 }
 
 ::selection {
-  background: #f5c518;
-  color: #1c2433;
+  background: #ffd400;
+  color: #101820;
 }
 
 :focus-visible {
-  outline: 3px solid #1c2433;
+  outline: 3px solid #101820;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px #fff8ef;
+  box-shadow: 0 0 0 6px #ffffff;
 }
 
 .skip-link {
@@ -65,8 +55,8 @@ body {
   top: -4rem;
   z-index: 80;
   border-radius: 999px;
-  background: #1c2433;
-  color: #fff8ef;
+  background: #101820;
+  color: #ffffff;
   padding: 0.7rem 1rem;
   font-weight: 700;
 }
@@ -90,7 +80,7 @@ dialog {
 }
 
 dialog::backdrop {
-  background: rgba(28, 36, 51, 0.78);
+  background: rgba(16, 24, 32, 0.78);
 }
 
 @keyframes float {
@@ -137,10 +127,10 @@ dialog::backdrop {
   width: 100%;
   min-height: 4.25rem;
   padding: 0.95rem 1.5rem 0.95rem 1.7rem;
-  border: 2px solid #ffc9ce;
+  border: 2px solid #101820;
   border-radius: 1.05rem;
-  background: #c41e30;
-  color: #fff;
+  background: #ffd400;
+  color: #101820;
   font-weight: 800;
   font-size: 1.25rem;
   line-height: 1.2;
@@ -148,24 +138,13 @@ dialog::backdrop {
   text-decoration: none;
   overflow: hidden;
   box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.28),
-    0 0 0 4px rgba(196, 30, 48, 0.12),
-    0 18px 42px -10px rgba(196, 30, 48, 0.75),
-    0 8px 16px rgba(28, 36, 51, 0.16);
+    inset 0 2px 0 rgba(255, 255, 255, 0.7),
+    0 0 0 4px rgba(255, 212, 0, 0.35),
+    0 18px 42px -10px rgba(12, 76, 181, 0.55),
+    0 8px 16px rgba(16, 24, 32, 0.18);
   transition:
     transform 0.2s cubic-bezier(0.23, 1, 0.32, 1),
     box-shadow 0.2s ease;
-}
-
-.btn-cta-sun {
-  border-color: #fff1a8;
-  background: #f5c518;
-  color: #1c2433;
-  box-shadow:
-    inset 0 2px 0 rgba(255, 255, 255, 0.7),
-    0 0 0 4px rgba(245, 197, 24, 0.22),
-    0 18px 42px -10px rgba(245, 197, 24, 0.9),
-    0 8px 16px rgba(28, 36, 51, 0.2);
 }
 
 .btn-cta-md {
@@ -203,18 +182,10 @@ dialog::backdrop {
   .btn-cta:hover {
     transform: translateY(-3px) scale(1.012);
     box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.35),
-      0 0 0 6px rgba(196, 30, 48, 0.16),
-      0 22px 50px -8px rgba(196, 30, 48, 0.88),
-      0 10px 18px rgba(28, 36, 51, 0.2);
-  }
-
-  .btn-cta-sun:hover {
-    box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.8),
-      0 0 0 6px rgba(245, 197, 24, 0.3),
-      0 22px 50px -8px rgba(245, 197, 24, 1),
-      0 10px 18px rgba(28, 36, 51, 0.22);
+      inset 0 2px 0 rgba(255, 255, 255, 0.85),
+      0 0 0 6px rgba(255, 212, 0, 0.45),
+      0 22px 50px -8px rgba(12, 76, 181, 0.65),
+      0 10px 18px rgba(16, 24, 32, 0.22);
   }
 
   .btn-cta:hover svg {
@@ -240,17 +211,17 @@ dialog::backdrop {
   0%,
   100% {
     box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.28),
-      0 0 0 4px rgba(196, 30, 48, 0.12),
-      0 18px 42px -10px rgba(196, 30, 48, 0.75),
-      0 8px 16px rgba(28, 36, 51, 0.16);
+      inset 0 2px 0 rgba(255, 255, 255, 0.7),
+      0 0 0 4px rgba(255, 212, 0, 0.35),
+      0 18px 42px -10px rgba(12, 76, 181, 0.55),
+      0 8px 16px rgba(16, 24, 32, 0.18);
   }
   50% {
     box-shadow:
-      inset 0 2px 0 rgba(255, 255, 255, 0.28),
-      0 0 0 8px rgba(196, 30, 48, 0.18),
-      0 24px 52px -8px rgba(196, 30, 48, 0.92),
-      0 10px 18px rgba(28, 36, 51, 0.18);
+      inset 0 2px 0 rgba(255, 255, 255, 0.7),
+      0 0 0 8px rgba(255, 212, 0, 0.5),
+      0 24px 52px -8px rgba(12, 76, 181, 0.72),
+      0 10px 18px rgba(16, 24, 32, 0.2);
   }
 }
 

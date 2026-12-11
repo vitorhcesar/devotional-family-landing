@@ -3,10 +3,10 @@ import { IconBook, IconChat, IconHands, IconSpark } from "./Icons";
 import { Lead, Section, Title } from "./ui";
 
 const tones = [
-  { card: "bg-white", badge: "bg-royal-deep text-white", icon: IconSpark },
-  { card: "bg-white", badge: "bg-coral-deep text-white", icon: IconChat },
-  { card: "bg-white", badge: "bg-leaf-deep text-white", icon: IconHands },
-  { card: "bg-white", badge: "bg-tangerine text-ink", icon: IconBook },
+  { card: "bg-white", badge: "bg-blue-deep text-white", icon: IconSpark },
+  { card: "bg-white", badge: "bg-sun text-ink", icon: IconChat },
+  { card: "bg-white", badge: "bg-ink text-white", icon: IconHands },
+  { card: "bg-white", badge: "bg-blue text-white", icon: IconBook },
 ];
 
 export function Different() {

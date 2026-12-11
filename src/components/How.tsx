@@ -1,7 +1,7 @@
 import { copy } from "../content/landing";
 import { Section, Title } from "./ui";
 
-const numberTones = ["bg-tangerine text-ink", "bg-leaf-deep text-white", "bg-royal-deep text-white", "bg-coral-deep text-white"];
+const numberTones = ["bg-sun text-ink", "bg-blue-deep text-white", "bg-ink text-white", "bg-blue text-white"];
 
 export function How() {
   return (
@@ -22,7 +22,7 @@ export function How() {
           </li>
         ))}
       </ol>
-      <p className="mx-auto mt-10 max-w-3xl rounded-[1.6rem] bg-mint px-6 py-5 text-center text-xl font-extrabold leading-snug sm:text-2xl">
+      <p className="mx-auto mt-10 max-w-3xl rounded-[1.6rem] bg-butter px-6 py-5 text-center text-xl font-extrabold leading-snug text-ink sm:text-2xl">
         {copy.how.close}
       </p>
     </Section>

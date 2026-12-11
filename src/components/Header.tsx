@@ -25,23 +25,23 @@ export function Header() {
   }, [open]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-ink/5 bg-cream/90 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-ink/5 bg-white/90 backdrop-blur-md">
       <div className="flex h-1.5" aria-hidden="true">
-        <span className="flex-1 bg-coral" />
-        <span className="flex-1 bg-tangerine" />
+        <span className="flex-1 bg-blue-deep" />
         <span className="flex-1 bg-sun" />
-        <span className="flex-1 bg-leaf" />
-        <span className="flex-1 bg-royal" />
+        <span className="flex-1 bg-ink" />
+        <span className="flex-1 bg-blue" />
+        <span className="flex-1 bg-butter" />
       </div>
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <a href="#topo" className="whitespace-nowrap text-base font-extrabold tracking-tight sm:text-xl">
-          <span className="text-royal">Devocional </span>
-          <span className="text-coral">Family</span>
+          <span className="text-blue">Devocional </span>
+          <span className="text-ink">Family</span>
         </a>
 
         <nav className="hidden items-center gap-4 xl:flex" aria-label="Seções">
           {links.map((link) => (
-            <a key={link.href} href={link.href} className="shrink-0 whitespace-nowrap text-sm font-semibold text-ink hover:text-royal-deep">
+            <a key={link.href} href={link.href} className="shrink-0 whitespace-nowrap text-sm font-semibold text-ink hover:text-blue-deep">
               {link.label}
             </a>
           ))}

@@ -3,7 +3,7 @@ import { Section, Title } from "./ui";
 
 export function Why() {
   return (
-    <Section id="por-que" className="bg-royal-deep text-white" labelledBy="porque-titulo">
+    <Section id="por-que" className="bg-blue-deep text-white" labelledBy="porque-titulo">
       <Title id="porque-titulo" className="text-white">
         {copy.why.title}
       </Title>
