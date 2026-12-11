@@ -1,0 +1,224 @@
+import { BUMP_PRICE, PRICE, formatBRL } from "../config";
+
+const price = PRICE != null ? formatBRL(PRICE) : "";
+const bump = BUMP_PRICE != null ? formatBRL(BUMP_PRICE) : "";
+
+/**
+ * Textos visíveis da página. A copy é a versão enxuta.
+ * Preços entram a partir de src/config.ts.
+ */
+export const copy = {
+  hero: {
+    seals: [
+      "Mais profundo que os devocionais infantis comuns",
+      "A partir de 6 anos",
+    ],
+    headline: "Pais, que seu filho ouça a Palavra de Deus pela voz de vocês.",
+    sub: "380 devocionais em 1 Pedro, já prontos, para pai e mãe lerem com o filho. Mais que uma historinha: aqui ele entende o evangelho e aprende a pensar sobre a fé.",
+    cta: "Quero edificar meu filho em casa",
+    after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
+  },
+  pains: {
+    title: "Pais, vocês já sentiram isso?",
+    items: [
+      "Pouco tempo para o devocional com os filhos.",
+      "Não sabem por onde começar.",
+      "Querem que o filho ouça a Palavra de vocês, e não só na igreja.",
+      "O celular e a TV tomam a atenção dele.",
+    ],
+    close: "A fé do seu filho começa em casa, com vocês.",
+  },
+  solution: {
+    title: "Conheça o Devocional Family",
+    text: "380 devocionais para pais e filhos lerem juntos, baseados em 1 Pedro (NVI). Mais de um ano, um por dia, com dias de sobra para os recomeços.",
+    items: ["Tudo pronto em cada página", "Colorido e divertido", "Para a família toda"],
+  },
+  different: {
+    title: "Não é só historinha. É fundamento.",
+    text: "O Devocional Family prepara seu filho para o evangelho. Pelas perguntas e atividades de cada página, ele entende o que crê e desenvolve o senso crítico.",
+    items: [
+      {
+        title: "Perguntas que fazem pensar",
+        text: "a criança diz o que entendeu e por quê.",
+      },
+      {
+        title: "\"Por que você acha isso?\"",
+        text: "conversa, não resposta pronta.",
+      },
+      {
+        title: "Atividades para fazer junto",
+        text: "aprender fazendo.",
+      },
+      {
+        title: "Simples, sem ser \"de bebê\"",
+        text: "assuntos sérios, na medida da criança.",
+      },
+    ],
+  },
+  how: {
+    title: "Poucos minutos, sempre na mesma ordem",
+    steps: [
+      {
+        title: "Leiam antes",
+        text: "leiam o devocional do dia antes de fazer com seu filho.",
+      },
+      {
+        title: "Leiam juntos",
+        text: "em voz alta, sem telas.",
+      },
+      {
+        title: "Perguntem e façam",
+        text: "as perguntas e a atividade do dia.",
+      },
+      {
+        title: "Orem juntos",
+        text: "seu filho ora com as próprias palavras.",
+      },
+    ],
+    close: "Perderam um dia? Sem culpa. Retomem de onde pararam.",
+  },
+  inside: {
+    title: "Cada página, um devocional completo",
+    items: [
+      "Tema",
+      "Texto base (1 Pedro, NVI)",
+      "Leitura do dia",
+      "Para fazer junto (quando houver)",
+      "1 a 3 perguntas para pensar e responder",
+    ],
+  },
+  why: {
+    title: "Uma carta antiga para a família de hoje",
+    text: "Pedro escreve sobre esperança, provações, amor e confiança em Deus. Assuntos que toda família vive.",
+  },
+  audience: {
+    title: "Para vocês, se...",
+    items: [
+      "Querem conduzir o filho na Palavra dentro de casa.",
+      "Querem que ele entenda o evangelho de verdade.",
+      "Têm filhos a partir de 6 anos.",
+      "São pai, mãe, avós ou responsáveis.",
+    ],
+  },
+  bump: {
+    title: bump
+      ? `No checkout, adicione o Passatempo Cristão para Famílias por ${bump}`
+      : "No checkout, adicione o Passatempo Cristão para Famílias",
+    text: "100 atividades bíblicas: labirinto, 7 erros, ligue os pontos, código secreto, cruzadinha, caça-palavras, colorir e mais. Com gabarito.",
+  },
+  offer: {
+    title: "Comecem hoje",
+    items: [
+      "E-book Devocional Family: 380 devocionais",
+      "Orientações para os pais",
+      "PDF para ler no celular ou tablet, ou imprimir",
+      "Acesso imediato após a compra",
+    ],
+    optional: bump
+      ? `Opcional no checkout: Passatempo Cristão para Famílias, ${bump}`
+      : "Opcional no checkout: Passatempo Cristão para Famílias",
+    note: "Menos que um lanche, por mais de um ano de devocionais.",
+    cta: price ? `Quero o Devocional Family por ${price}` : "Quero o Devocional Family",
+    guarantee: "Garantia de 7 dias.",
+  },
+  author: {
+    title: "Escrito por Rayssa Pires",
+    text: "Graduanda em Teologia, no 4º período. Escreveu o Devocional Family para ajudar as famílias a abrirem a Bíblia juntas, todos os dias.",
+    initials: "RP",
+    photo: null as string | null,
+  },
+  faq: [
+    {
+      q: "Para qual idade?",
+      a: "A partir de 6 anos, lendo junto com os pais.",
+    },
+    {
+      q: "É diferente de outros devocionais infantis?",
+      a: "Sim. É mais profundo: perguntas e atividades ajudam seu filho a entender o evangelho e a pensar sobre a fé.",
+    },
+    {
+      q: "Como recebo?",
+      a: "Em PDF, com acesso imediato após a compra.",
+    },
+    {
+      q: "O Passatempo está incluso?",
+      a: bump
+        ? `Não. É opcional no checkout, por ${bump}.`
+        : "Não. É opcional no checkout.",
+    },
+    {
+      q: "E se eu me arrepender?",
+      a: "Garantia de 7 dias.",
+    },
+  ],
+  finalCta: {
+    title: "Prepare seu filho para entender o evangelho.",
+    text: "Comecem hoje, dentro de casa, com a voz de vocês.",
+    cta: "Queremos preparar nosso filho para o evangelho",
+    after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
+  },
+  footer: {
+    notice:
+      "Texto bíblico de 1 Pedro extraído da Nova Versão Internacional (NVI)®. Copyright © 1993, 2000, 2011 by Biblica, Inc.® Usado com permissão da Biblica, Inc.® Todos os direitos reservados no mundo inteiro.",
+  },
+} as const;
+
+export const devPages = [
+  {
+    src: "/images/dev-apresentacao.webp",
+    alt: "Página de apresentação do Devocional Family.",
+    width: 497,
+    height: 662,
+  },
+  {
+    src: "/images/dev-nota.webp",
+    alt: "Nota da autora Rayssa Pires.",
+    width: 497,
+    height: 662,
+  },
+  {
+    src: "/images/dev-como.webp",
+    alt: "Página com o passo a passo de como fazer o devocional.",
+    width: 497,
+    height: 662,
+  },
+  {
+    src: "/images/dev-001.webp",
+    alt: "Devocional 1, Uma carta para quem estava longe de casa, com o texto de 1 Pedro 1.1.",
+    width: 497,
+    height: 662,
+  },
+  {
+    src: "/images/dev-002.webp",
+    alt: "Devocional 2, Nosso lar de verdade é o céu, com atividade para fazer junto.",
+    width: 497,
+    height: 662,
+  },
+] as const;
+
+export const pasPages = [
+  {
+    src: "/images/pas-capa.webp",
+    alt: "Capa do Passatempo Cristão para Famílias, de Rayssa Pires.",
+    width: 497,
+    height: 662,
+  },
+  {
+    src: "/images/pas-como.webp",
+    alt: "Página de como usar o caderno de passatempos.",
+    width: 497,
+    height: 662,
+  },
+  {
+    src: "/images/pas-caca.webp",
+    alt: "Atividade de caça-palavras Esperança viva, do Passatempo Cristão para Famílias.",
+    width: 497,
+    height: 662,
+  },
+  {
+    src: "/images/pas-sequencia.webp",
+    alt: "Atividade de sequência lógica Descubra o padrão, do Passatempo Cristão para Famílias.",
+    width: 497,
+    height: 662,
+  },
+] as const;
