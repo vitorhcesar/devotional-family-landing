@@ -31,7 +31,11 @@ export const copy = {
   solution: {
     title: "Conheça o Devocional Family",
     text: "380 devocionais para pais e filhos lerem juntos, baseados em 1 Pedro (NVI). Mais de um ano, um por dia, com dias de sobra para os recomeços.",
-    items: ["Tudo pronto em cada página", "Colorido e divertido", "Para a família toda"],
+    items: [
+      "Tudo pronto em cada página",
+      "Colorido e divertido",
+      "Para a família toda",
+    ],
   },
   different: {
     title: "Não é só historinha. É fundamento.",
@@ -42,7 +46,7 @@ export const copy = {
         text: "a criança diz o que entendeu e por quê.",
       },
       {
-        title: "\"Por que você acha isso?\"",
+        title: '"Por que você acha isso?"',
         text: "conversa, não resposta pronta.",
       },
       {
@@ -50,7 +54,7 @@ export const copy = {
         text: "aprender fazendo.",
       },
       {
-        title: "Simples, sem ser \"de bebê\"",
+        title: 'Simples, sem ser "de bebê"',
         text: "assuntos sérios, na medida da criança.",
       },
     ],
@@ -118,7 +122,9 @@ export const copy = {
       ? `Opcional no checkout: Passatempo Cristão para Famílias, ${bump}`
       : "Opcional no checkout: Passatempo Cristão para Famílias",
     note: "Menos que um lanche, por mais de um ano de devocionais.",
-    cta: price ? `Quero o Devocional Family por ${price}` : "Quero o Devocional Family",
+    cta: price
+      ? `Quero o Devocional Family por ${price}`
+      : "Quero o Devocional Family",
     guarantee: "Garantia de 7 dias.",
   },
   author: {
@@ -154,7 +160,7 @@ export const copy = {
   finalCta: {
     title: "Prepare seu filho para entender o evangelho.",
     text: "Comecem hoje, dentro de casa, com a voz de vocês.",
-    cta: "Queremos preparar nosso filho para o evangelho",
+    cta: "Ensine o evangelho ao seu filho",
     after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
   },
   footer: {
