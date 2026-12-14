@@ -16,7 +16,7 @@ export function Inside() {
         ))}
       </ul>
       <div className="mt-12">
-        <Gallery shots={devPages} className="sm:grid-cols-3 lg:grid-cols-5" />
+        <Gallery shots={devPages} className="sm:grid-cols-3 lg:grid-cols-6" />
       </div>
     </Section>
   );

@@ -131,7 +131,7 @@ export const copy = {
     title: "Escrito por Rayssa Pires",
     text: "Graduanda em Teologia, no 4º período. Escreveu o Devocional Family para ajudar as famílias a abrirem a Bíblia juntas, todos os dias.",
     initials: "RP",
-    photo: null as string | null,
+    photo: "/images/autora-rayssa.webp" as string | null,
   },
   faq: [
     {
@@ -197,6 +197,12 @@ export const devPages = [
   {
     src: "/images/dev-002.webp",
     alt: "Devocional 2, Nosso lar de verdade é o céu, com atividade para fazer junto.",
+    width: 497,
+    height: 662,
+  },
+  {
+    src: "/images/dev-003.webp",
+    alt: "Devocional 3, Estrangeiro age diferente, com atividade para fazer junto.",
     width: 497,
     height: 662,
   },
