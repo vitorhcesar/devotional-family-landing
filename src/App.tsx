@@ -13,6 +13,7 @@ import { How } from "./components/How";
 import { Inside } from "./components/Inside";
 import { Offer } from "./components/Offer";
 import { Pains } from "./components/Pains";
+import { PrintBind } from "./components/PrintBind";
 import { Solution } from "./components/Solution";
 import { Why } from "./components/Why";
 
@@ -51,6 +52,7 @@ export default function App() {
         <Different />
         <How />
         <Inside />
+        <PrintBind />
         <Why />
         <Audience />
         <Bump />

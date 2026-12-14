@@ -91,6 +91,25 @@ export const copy = {
       "1 a 3 perguntas para pensar e responder",
     ],
   },
+  printBind: {
+    title: "Imprimam e encadernem",
+    lead: "Pai e mãe, o PDF chega tudo pronto. Vira um livro físico para a família usar todo dia.",
+    steps: [
+      {
+        title: "Imprimam em A4",
+        text: 'O PDF tem 210 por 280 mm. Na hora de imprimir, escolham "ajustar à página".',
+      },
+      {
+        title: "Encadernem",
+        text: "Em casa ou na papelaria, com espiral, por exemplo.",
+      },
+      {
+        title: "Leiam todo dia",
+        text: "380 devocionais coloridos de 1 Pedro, um por página, escritos por Rayssa Pires.",
+      },
+    ],
+    close: "Tudo pronto para pai e mãe lerem com o filho.",
+  },
   why: {
     title: "Uma carta antiga para a família de hoje",
     text: "Pedro escreve sobre esperança, provações, amor e confiança em Deus. Assuntos que toda família vive.",
