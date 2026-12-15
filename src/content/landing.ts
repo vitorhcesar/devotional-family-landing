@@ -93,7 +93,7 @@ export const copy = {
   },
   printBind: {
     title: "Imprimam e encadernem",
-    lead: "Pai e mãe, o PDF chega pronto. Vira um livro físico para a família usar todo dia.",
+    lead: "Pai e mãe, o PDF chega pronto. É possível imprimir e encadernar.",
     steps: [
       {
         title: "Imprimam em A4",
