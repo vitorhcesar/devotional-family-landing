@@ -93,7 +93,7 @@ export const copy = {
   },
   printBind: {
     title: "Imprimam e encadernem",
-    lead: "Pai e mãe, o PDF chega tudo pronto. Vira um livro físico para a família usar todo dia.",
+    lead: "Pai e mãe, o PDF chega pronto. Vira um livro físico para a família usar todo dia.",
     steps: [
       {
         title: "Imprimam em A4",
@@ -177,9 +177,9 @@ export const copy = {
     },
   ],
   finalCta: {
-    title: "Prepare seu filho para entender o evangelho.",
+    title: "Ensine o evangelho para o seu filho com o material já pronto",
     text: "Comecem hoje, dentro de casa, com a voz de vocês.",
-    cta: "Ensine o evangelho ao seu filho",
+    cta: "Quero edificar meu filho em casa",
     after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
   },
   footer: {
