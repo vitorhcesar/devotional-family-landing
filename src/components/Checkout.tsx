@@ -1,8 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { PRICE, PRICE_FROM, embedCheckout, formatBRL } from "../config";
 import { copy } from "../content/landing";
-import { attributionForCheckout, withAttribution } from "../lib/attribution";
-import { readResizeHeight } from "../lib/embed";
+import { withUtmOnly } from "../lib/attribution";
+import { readPurchaseOrderId, readResizeHeight } from "../lib/embed";
 
 export function CheckoutPage() {
   useEffect(() => {
@@ -103,17 +103,20 @@ function CheckoutPending() {
 
 function StoreFrame({ url }: { url: string }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
-  const trustedResize = useRef(false);
+  const announcedOrders = useRef(new Set<string>());
   const [ready, setReady] = useState(false);
-  const src = useMemo(() => withAttribution(url, attributionForCheckout()), [url]);
+  const src = useMemo(() => withUtmOnly(url, window.location.search), [url]);
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
       if (event.origin !== embedCheckout.origin) return;
       const frame = iframeRef.current;
       if (!frame || event.source !== frame.contentWindow) return;
-      if (readResizeHeight(event.data) == null) return;
-      trustedResize.current = true;
+      if (readResizeHeight(event.data) != null) return;
+      const orderId = readPurchaseOrderId(event.data);
+      if (!orderId || announcedOrders.current.has(orderId)) return;
+      announcedOrders.current.add(orderId);
+      window.dispatchEvent(new CustomEvent("vhstore:purchase", { detail: { orderId } }));
     }
     window.addEventListener("message", onMessage);
     return () => window.removeEventListener("message", onMessage);
@@ -129,7 +132,7 @@ function StoreFrame({ url }: { url: string }) {
         title={copy.checkout.frameTitle}
         loading="lazy"
         referrerPolicy="strict-origin-when-cross-origin"
-        allow="payment"
+        allow="payment; clipboard-write"
         onLoad={() => setReady(true)}
         aria-hidden={ready ? undefined : true}
         tabIndex={ready ? undefined : -1}

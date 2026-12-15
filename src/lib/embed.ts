@@ -2,6 +2,7 @@
 export const STORE_ORIGIN = "https://loja.vitorhcesar.com.br";
 
 export const RESIZE_TYPE = "vhstore:resize";
+export const PURCHASE_TYPE = "vhstore:purchase";
 
 /** Altura mínima aceita, para o pagamento não virar uma faixa. */
 export const MIN_EMBED_HEIGHT = 320;
@@ -71,4 +72,19 @@ export function readResizeHeight(data: unknown): number | null {
   const height = asFinite(record.height);
   if (height == null || height < 1) return null;
   return Math.min(Math.round(height), MAX_EMBED_HEIGHT);
+}
+
+/**
+ * Lê `{ type: "vhstore:purchase", orderId }`.
+ * A mensagem não traz dado pessoal. Retorna null se o id não servir.
+ */
+export function readPurchaseOrderId(data: unknown): string | null {
+  const payload = unwrapMessage(data);
+  if (!payload || typeof payload !== "object") return null;
+  const record = payload as Record<string, unknown>;
+  if (record.type !== PURCHASE_TYPE) return null;
+  if (typeof record.orderId !== "string") return null;
+  const orderId = record.orderId.trim();
+  if (!orderId || orderId.length > 200) return null;
+  return orderId;
 }

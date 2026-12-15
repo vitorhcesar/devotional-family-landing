@@ -3,6 +3,7 @@ import {
   attributionForCheckoutPage,
   checkoutHref,
   collectAttribution,
+  withUtmOnly,
   isCheckoutPath,
   landingUrlFromReferrer,
   parseVisit,
@@ -130,5 +131,28 @@ describe("withAttribution", () => {
   test("recusa URL que não seja https", () => {
     expect(withAttribution("http://loja.vitorhcesar.com.br/embed", visit)).toBeNull();
     expect(withAttribution("notaurl", visit)).toBeNull();
+  });
+});
+
+describe("withUtmOnly", () => {
+  test("repassa só utm e descarta clique, cookie e token", () => {
+    const src = withUtmOnly(
+      embed,
+      "?utm_source=instagram&utm_medium=cpc&fbclid=fb123&gclid=g456&token=segredo&utm_campaign=",
+    );
+    expect(src).not.toBeNull();
+    const url = new URL(src ?? "");
+    expect(url.searchParams.get("produto")).toBe("devocional-family");
+    expect(url.searchParams.get("utm_source")).toBe("instagram");
+    expect(url.searchParams.get("utm_medium")).toBe("cpc");
+    expect(url.searchParams.get("fbclid")).toBeNull();
+    expect(url.searchParams.get("gclid")).toBeNull();
+    expect(url.searchParams.get("token")).toBeNull();
+    expect(url.searchParams.get("_fbp")).toBeNull();
+    expect(url.searchParams.has("utm_campaign")).toBe(false);
+  });
+
+  test("recusa URL que não seja https", () => {
+    expect(withUtmOnly("http://loja.vitorhcesar.com.br/embed", "?utm_source=instagram")).toBeNull();
   });
 });

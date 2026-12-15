@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { CHECKOUT_URL, PRICE, PRICE_FROM, embedCheckout, formatBRL } from "../config";
-import { attributionFromBrowser, checkoutHref, rememberVisit } from "../lib/attribution";
+import { checkoutHref } from "../lib/attribution";
 import { cn } from "../lib/cn";
 
 export function Section({
@@ -96,11 +96,7 @@ export function BuyLink({
 
   if (embedCheckout.enabled) {
     return (
-      <a
-        href={checkoutHref(window.location.search)}
-        className={classNames}
-        onClick={() => rememberVisit(attributionFromBrowser())}
-      >
+      <a href={checkoutHref(window.location.search)} className={classNames}>
         {content}
       </a>
     );

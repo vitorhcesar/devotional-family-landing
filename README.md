@@ -34,6 +34,6 @@ Os textos da página ficam em `src/content/landing.ts`.
 
 - `enabled` sai desligado. Os botões continuam em `CHECKOUT_URL`.
 - Nos previews da Vercel, `VITE_EMBED_CHECKOUT=true` leva os botões para `/checkout`, preservando `utm_*`, `fbclid` e `gclid`.
-- `url` fica vazia até a loja publicar o embed. Enquanto isso, `/checkout` mostra um esqueleto sóbrio abaixo do header. `VITE_EMBED_CHECKOUT_URL` substitui a constante quando estiver preenchida.
-- O iframe ocupa a área abaixo do header. A `src` recebe `utm_*`, `fbclid`, `gclid`, os cookies `_fbp` e `_fbc`, o referrer original e `landing_url`.
+- `url` aponta para `https://loja.vitorhcesar.com.br/embed/checkout/cmxobgcga000008jsbunj9ldy`. `VITE_EMBED_CHECKOUT_URL` substitui a constante quando estiver preenchida.
+- O iframe ocupa a área abaixo do header. A `src` recebe só `utm_*`. `allow` inclui `payment` e `clipboard-write`. Mensagens `vhstore:resize` e `vhstore:purchase` só valem se a origem for `https://loja.vitorhcesar.com.br` e a janela for a do iframe.
 - A Vercel reescreve caminhos desconhecidos para `index.html`, então atualizar `/checkout` não devolve 404.

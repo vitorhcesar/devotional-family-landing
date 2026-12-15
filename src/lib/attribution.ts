@@ -81,6 +81,33 @@ export function collectAttribution(snapshot: AttributionSnapshot): URLSearchPara
   return params;
 }
 
+const UTM_KEY = /^utm_[a-z0-9_]{1,40}$/i;
+const MAX_UTM = 300;
+
+/**
+ * Anexa só `utm_*` na URL do iframe.
+ * fbclid, gclid, cookies e o restante da query ficam de fora.
+ * Devolve null se a URL do embed não for https.
+ */
+export function withUtmOnly(embedUrl: string, search: string): string | null {
+  let url: URL;
+  try {
+    url = new URL(embedUrl);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" || url.username || url.password) return null;
+
+  const incoming = new URLSearchParams(search);
+  for (const [key, raw] of incoming) {
+    if (!UTM_KEY.test(key) || url.searchParams.has(key)) continue;
+    const value = clean(raw);
+    if (!value || value.length > MAX_UTM) continue;
+    url.searchParams.set(key, value);
+  }
+  return url.toString();
+}
+
 /** Anexa a atribuição na URL do iframe. Devolve null se a URL do embed não for https. */
 export function withAttribution(embedUrl: string, snapshot: AttributionSnapshot): string | null {
   let url: URL;

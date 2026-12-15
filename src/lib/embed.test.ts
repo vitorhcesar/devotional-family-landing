@@ -1,6 +1,7 @@
 import { describe, expect, test } from "bun:test";
 import {
   MAX_EMBED_HEIGHT,
+  readPurchaseOrderId,
   readResizeHeight,
   resolveEmbedEnabled,
   resolveEmbedUrl,
@@ -57,5 +58,15 @@ describe("readResizeHeight", () => {
 
   test("limita a altura máxima", () => {
     expect(readResizeHeight({ type: "vhstore:resize", height: 99999 })).toBe(MAX_EMBED_HEIGHT);
+  });
+});
+
+describe("readPurchaseOrderId", () => {
+  test("lê o id da compra e ignora o resto", () => {
+    expect(readPurchaseOrderId({ type: "vhstore:purchase", orderId: "order-1" })).toBe("order-1");
+    expect(readPurchaseOrderId('{"type":"vhstore:purchase","orderId":"order-2"}')).toBe("order-2");
+    expect(readPurchaseOrderId({ type: "vhstore:resize", height: 640 })).toBeNull();
+    expect(readPurchaseOrderId({ type: "vhstore:purchase", orderId: "" })).toBeNull();
+    expect(readPurchaseOrderId({ type: "vhstore:purchase", orderId: "order-1", email: "a@b.co" })).toBe("order-1");
   });
 });

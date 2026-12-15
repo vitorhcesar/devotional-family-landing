@@ -8,11 +8,10 @@ import { STORE_ORIGIN, resolveEmbedEnabled, resolveEmbedUrl } from "./lib/embed"
 export const CHECKOUT_URL = "#comprar";
 
 /**
- * URL do iframe da VH Store. Deixe vazia até a rota existir.
- * Exemplo: https://loja.vitorhcesar.com.br/embed/checkout/devocional-family
+ * URL do iframe da VH Store.
  * VITE_EMBED_CHECKOUT_URL substitui este valor quando estiver preenchida.
  */
-const EMBED_CHECKOUT_URL = "";
+const EMBED_CHECKOUT_URL = "https://loja.vitorhcesar.com.br/embed/checkout/cmxobgcga000008jsbunj9ldy";
 
 /** Padrão desligado. Nos previews, VITE_EMBED_CHECKOUT=true liga a área. */
 const EMBED_CHECKOUT_ENABLED = false;
