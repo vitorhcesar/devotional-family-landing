@@ -182,8 +182,11 @@ export const copy = {
   },
   checkout: {
     back: "Voltar",
-    preparing: "Preparando o pagamento para vocês.",
+    preparing: "Preparando o pagamento para você.",
+    secure: "Pagamento seguro",
+    product: "Devocional Family",
     frameTitle: "Pagamento do Devocional Family",
+    coverAlt: "Capa do e-book Devocional Family, de Rayssa Pires.",
   },
   footer: {
     notice:

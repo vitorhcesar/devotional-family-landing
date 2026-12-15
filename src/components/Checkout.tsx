@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { embedCheckout } from "../config";
+import { PRICE, PRICE_FROM, embedCheckout, formatBRL } from "../config";
 import { copy } from "../content/landing";
 import { attributionForCheckout, withAttribution } from "../lib/attribution";
 import { readResizeHeight } from "../lib/embed";
@@ -18,37 +18,83 @@ export function CheckoutPage() {
 
   return (
     <div className="checkout-screen">
-      {embedCheckout.url ? <StoreFrame url={embedCheckout.url} /> : <CheckoutPending />}
+      <CheckoutHeader />
+      <div className="flex min-h-0 flex-1">
+        <CheckoutSummary />
+        <div className="relative min-h-0 min-w-0 flex-1 bg-white">
+          {embedCheckout.url ? <StoreFrame url={embedCheckout.url} /> : <CheckoutPending />}
+        </div>
+      </div>
     </div>
   );
 }
 
-function CheckoutPending() {
+function CheckoutHeader() {
   const back = `/${window.location.search}`;
 
   return (
-    <div role="status" aria-live="polite" className="flex h-full min-h-full flex-col bg-white">
-      <div className="flex items-center justify-between gap-3 px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))]">
-        <a
-          href={back}
-          className="inline-flex min-h-11 items-center rounded-full border-2 border-ink bg-white px-4 text-sm font-extrabold text-ink"
-        >
+    <header className="checkout-header">
+      <div className="flex min-w-0 items-center gap-3 sm:gap-4">
+        <a href={back} className="checkout-back">
+          <Chevron />
           {copy.checkout.back}
         </a>
-        <p className="text-sm font-extrabold sm:text-base">
+        <span aria-hidden="true" className="hidden h-4 w-px bg-ink/15 sm:block" />
+        <p className="truncate text-sm font-semibold tracking-tight text-ink">
           <span className="text-blue">Devocional </span>
-          <span className="text-ink">Family</span>
+          Family
         </p>
       </div>
-      <div className="flex flex-1 flex-col gap-6 bg-sky px-4 pb-[max(1rem,env(safe-area-inset-bottom))] pt-2 sm:px-8 sm:pt-4">
-        <p className="rounded-2xl bg-white px-4 py-4 text-center text-base font-bold leading-snug text-ink shadow-[0_10px_30px_rgba(16,24,32,0.08)]">
-          {copy.checkout.preparing}
-        </p>
-        <div aria-hidden="true" className="grid flex-1 content-start gap-3">
-          <span className="checkout-shimmer block h-14 rounded-2xl" />
-          <span className="checkout-shimmer block h-14 w-[86%] rounded-2xl" />
-          <span className="checkout-shimmer block h-32 rounded-2xl" />
-          <span className="checkout-shimmer mt-2 block h-14 w-2/3 rounded-full" />
+      <p className="checkout-secure">
+        <Lock />
+        <span>{copy.checkout.secure}</span>
+      </p>
+    </header>
+  );
+}
+
+function CheckoutSummary() {
+  const current = PRICE != null ? formatBRL(PRICE) : null;
+  const from = PRICE_FROM != null && PRICE != null && PRICE_FROM !== PRICE ? formatBRL(PRICE_FROM) : null;
+
+  return (
+    <aside className="checkout-summary">
+      <img
+        src="/images/capa-640.webp"
+        alt={copy.checkout.coverAlt}
+        width={640}
+        height={853}
+        className="w-[4.75rem] rounded-md border border-ink/10"
+      />
+      <div className="min-w-0">
+        <p className="text-base font-semibold tracking-tight text-ink">{copy.checkout.product}</p>
+        {current ? (
+          <p className="mt-2 text-sm font-semibold leading-snug text-ink">
+            {from ? (
+              <>
+                <span className="font-normal text-muted line-through decoration-1">De {from}</span> por {current}
+              </>
+            ) : (
+              <>Por {current}</>
+            )}
+          </p>
+        ) : null}
+      </div>
+    </aside>
+  );
+}
+
+function CheckoutPending() {
+  return (
+    <div role="status" aria-live="polite" className="flex h-full min-h-full flex-col justify-center bg-white px-6 py-10 sm:px-10">
+      <div className="mx-auto w-full max-w-md">
+        <p className="text-center text-base font-semibold tracking-tight text-ink">{copy.checkout.preparing}</p>
+        <div aria-hidden="true" className="mt-8 grid gap-3">
+          <span className="checkout-shimmer block h-3 rounded-md" />
+          <span className="checkout-shimmer block h-3 w-4/5 rounded-md" />
+          <span className="checkout-shimmer mt-2 block h-10 rounded-md" />
+          <span className="checkout-shimmer block h-10 rounded-md" />
+          <span className="checkout-shimmer mt-2 block h-3 w-2/5 rounded-md" />
         </div>
       </div>
     </div>
@@ -89,10 +135,27 @@ function StoreFrame({ url }: { url: string }) {
         tabIndex={ready ? undefined : -1}
       />
       {ready ? null : (
-        <div className="absolute inset-0">
+        <div className="absolute inset-0 bg-white">
           <CheckoutPending />
         </div>
       )}
     </>
+  );
+}
+
+function Chevron() {
+  return (
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M10 3.5 5.5 8 10 12.5" stroke="currentColor" strokeWidth="1.25" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function Lock() {
+  return (
+    <svg aria-hidden="true" width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <rect x="2.75" y="6.25" width="8.5" height="5.75" rx="1.25" stroke="currentColor" strokeWidth="1.15" />
+      <path d="M4.5 6.25V4.4a2.5 2.5 0 0 1 5 0v1.85" stroke="currentColor" strokeWidth="1.15" strokeLinecap="round" />
+    </svg>
   );
 }
