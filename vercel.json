@@ -1,5 +1,15 @@
 {
-  "rewrites": [
-    { "source": "/(.*)", "destination": "/index.html" }
-  ]
+  "redirects": [
+    {
+      "source": "/checkout",
+      "destination": "https://loja.vitorhcesar.com.br/c/cmxobgcga000008jsbunj9ldy",
+      "permanent": false
+    },
+    {
+      "source": "/checkout/",
+      "destination": "https://loja.vitorhcesar.com.br/c/cmxobgcga000008jsbunj9ldy",
+      "permanent": false
+    }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
 }
