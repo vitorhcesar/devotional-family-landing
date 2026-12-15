@@ -1,8 +1,10 @@
 import { describe, expect, test } from "bun:test";
 import {
   MAX_EMBED_HEIGHT,
+  RESIZE_WAIT_MS,
   readPurchaseOrderId,
   readResizeHeight,
+  showProminentFallback,
   resolveEmbedEnabled,
   resolveEmbedUrl,
   sanitizeEmbedUrl,
@@ -58,6 +60,20 @@ describe("readResizeHeight", () => {
 
   test("limita a altura máxima", () => {
     expect(readResizeHeight({ type: "vhstore:resize", height: 99999 })).toBe(MAX_EMBED_HEIGHT);
+  });
+});
+
+describe("showProminentFallback", () => {
+  const url = "https://loja.vitorhcesar.com.br/embed/checkout/produto";
+
+  test("URL inválida mostra o link na hora e não espera o esqueleto", () => {
+    expect(showProminentFallback({ embedUrl: "", heardResize: false, elapsedMs: 0 })).toBe(true);
+  });
+
+  test("sem altura da loja, o link se destaca depois do tempo", () => {
+    expect(showProminentFallback({ embedUrl: url, heardResize: false, elapsedMs: RESIZE_WAIT_MS - 1 })).toBe(false);
+    expect(showProminentFallback({ embedUrl: url, heardResize: false, elapsedMs: RESIZE_WAIT_MS })).toBe(true);
+    expect(showProminentFallback({ embedUrl: url, heardResize: true, elapsedMs: RESIZE_WAIT_MS })).toBe(false);
   });
 });
 

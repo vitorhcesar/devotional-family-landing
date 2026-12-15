@@ -183,6 +183,8 @@ export const copy = {
   checkout: {
     back: "Voltar",
     preparing: "Preparando o pagamento para você.",
+    external: "Abrir o pagamento em outra página",
+    fallback: "Se o pagamento não abrir para você, use o link.",
     secure: "Pagamento seguro",
     product: "Devocional Family",
     frameTitle: "Pagamento do Devocional Family",

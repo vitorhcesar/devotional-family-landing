@@ -1,8 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { PRICE, PRICE_FROM, embedCheckout, formatBRL } from "../config";
 import { copy } from "../content/landing";
-import { withUtmOnly } from "../lib/attribution";
-import { readPurchaseOrderId, readResizeHeight } from "../lib/embed";
+import { embedSrc, externalCheckoutHref } from "../lib/attribution";
+import { RESIZE_WAIT_MS, readPurchaseOrderId, readResizeHeight, showProminentFallback } from "../lib/embed";
 
 export function CheckoutPage() {
   useEffect(() => {
@@ -16,14 +16,16 @@ export function CheckoutPage() {
     };
   }, []);
 
+  const search = window.location.search;
+  const src = embedCheckout.url ? embedSrc(embedCheckout.url, search) : null;
+  const external = externalCheckoutHref(search);
+
   return (
     <div className="checkout-screen">
       <CheckoutHeader />
       <div className="flex min-h-0 flex-1">
         <CheckoutSummary />
-        <div className="relative min-h-0 min-w-0 flex-1 bg-white">
-          {embedCheckout.url ? <StoreFrame url={embedCheckout.url} /> : <CheckoutPending />}
-        </div>
+        <StoreFrame src={src} external={external} />
       </div>
     </div>
   );
@@ -101,18 +103,29 @@ function CheckoutPending() {
   );
 }
 
-function StoreFrame({ url }: { url: string }) {
+function StoreFrame({ src, external }: { src: string | null; external: string }) {
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const announcedOrders = useRef(new Set<string>());
   const [ready, setReady] = useState(false);
-  const src = useMemo(() => withUtmOnly(url, window.location.search), [url]);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const [heardResize, setHeardResize] = useState(false);
+  const prominent = showProminentFallback({ embedUrl: src ?? "", heardResize, elapsedMs });
+
+  useEffect(() => {
+    if (!src) return;
+    const timer = window.setTimeout(() => setElapsedMs(RESIZE_WAIT_MS), RESIZE_WAIT_MS);
+    return () => window.clearTimeout(timer);
+  }, [src]);
 
   useEffect(() => {
     function onMessage(event: MessageEvent) {
       if (event.origin !== embedCheckout.origin) return;
       const frame = iframeRef.current;
       if (!frame || event.source !== frame.contentWindow) return;
-      if (readResizeHeight(event.data) != null) return;
+      if (readResizeHeight(event.data) != null) {
+        setHeardResize(true);
+        return;
+      }
       const orderId = readPurchaseOrderId(event.data);
       if (!orderId || announcedOrders.current.has(orderId)) return;
       announcedOrders.current.add(orderId);
@@ -122,27 +135,47 @@ function StoreFrame({ url }: { url: string }) {
     return () => window.removeEventListener("message", onMessage);
   }, []);
 
-  if (!src) return <CheckoutPending />;
-
   return (
-    <>
-      <iframe
-        ref={iframeRef}
-        src={src}
-        title={copy.checkout.frameTitle}
-        loading="lazy"
-        referrerPolicy="strict-origin-when-cross-origin"
-        allow="payment; clipboard-write"
-        onLoad={() => setReady(true)}
-        aria-hidden={ready ? undefined : true}
-        tabIndex={ready ? undefined : -1}
-      />
-      {ready ? null : (
-        <div className="absolute inset-0 bg-white">
-          <CheckoutPending />
-        </div>
-      )}
-    </>
+    <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-white">
+      {prominent ? null : <QuietFallback href={external} />}
+      <div className="relative min-h-0 flex-1">
+        {src ? (
+          <iframe
+            ref={iframeRef}
+            src={src}
+            title={copy.checkout.frameTitle}
+            referrerPolicy="strict-origin-when-cross-origin"
+            allow="payment; clipboard-write"
+            onLoad={() => setReady(true)}
+            aria-hidden={ready && !prominent ? undefined : true}
+            tabIndex={ready && !prominent ? undefined : -1}
+          />
+        ) : null}
+        {src && !ready && !prominent ? (
+          <div className="absolute inset-0 bg-white">
+            <CheckoutPending />
+          </div>
+        ) : null}
+        {prominent ? <ProminentFallback href={external} /> : null}
+      </div>
+    </div>
+  );
+}
+
+function QuietFallback({ href }: { href: string }) {
+  return (
+    <p className="checkout-fallback">
+      <a href={href}>{copy.checkout.external}</a>
+    </p>
+  );
+}
+
+function ProminentFallback({ href }: { href: string }) {
+  return (
+    <div className="checkout-fallback-prominent" role="status">
+      <p>{copy.checkout.fallback}</p>
+      <a href={href}>{copy.checkout.external}</a>
+    </div>
   );
 }
 

@@ -13,8 +13,11 @@ export const CHECKOUT_URL = "#comprar";
  */
 const EMBED_CHECKOUT_URL = "https://loja.vitorhcesar.com.br/embed/checkout/cmxobgcga000008jsbunj9ldy";
 
-/** Padrão desligado. Nos previews, VITE_EMBED_CHECKOUT=true liga a área. */
-const EMBED_CHECKOUT_ENABLED = false;
+/** Checkout normal da loja, fora do iframe. O id vai em `produto`. */
+export const STORE_CHECKOUT_URL = "https://loja.vitorhcesar.com.br/checkout?produto=cmxobgcga000008jsbunj9ldy";
+
+/** Padrão ligado. VITE_EMBED_CHECKOUT=false desliga. */
+export const EMBED_CHECKOUT_ENABLED = true;
 
 export const embedCheckout = {
   enabled: resolveEmbedEnabled(import.meta.env.VITE_EMBED_CHECKOUT, EMBED_CHECKOUT_ENABLED),

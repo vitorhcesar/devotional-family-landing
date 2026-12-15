@@ -4,9 +4,6 @@ export const STORE_ORIGIN = "https://loja.vitorhcesar.com.br";
 export const RESIZE_TYPE = "vhstore:resize";
 export const PURCHASE_TYPE = "vhstore:purchase";
 
-/** Altura mínima aceita, para o pagamento não virar uma faixa. */
-export const MIN_EMBED_HEIGHT = 320;
-
 /** Teto para uma mensagem de altura fora do comum. */
 export const MAX_EMBED_HEIGHT = 4000;
 
@@ -87,4 +84,13 @@ export function readPurchaseOrderId(data: unknown): string | null {
   const orderId = record.orderId.trim();
   if (!orderId || orderId.length > 200) return null;
   return orderId;
+}
+
+/** Sem mensagem de altura da loja, o link externo passa a se destacar. */
+export const RESIZE_WAIT_MS = 12_000;
+
+export function showProminentFallback(input: { embedUrl: string; heardResize: boolean; elapsedMs: number }): boolean {
+  if (!input.embedUrl) return true;
+  if (input.heardResize) return false;
+  return input.elapsedMs >= RESIZE_WAIT_MS;
 }
