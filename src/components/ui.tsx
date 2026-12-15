@@ -1,5 +1,5 @@
-import type { ReactNode } from "react";
-import { CHECKOUT_URL, PRICE, PRICE_FROM, embedCheckout, formatBRL } from "../config";
+import { useEffect, useRef, type ReactNode } from "react";
+import { CHECKOUT_URL, PRICE, PRICE_FROM, formatBRL } from "../config";
 import { checkoutHref } from "../lib/attribution";
 import { cn } from "../lib/cn";
 
@@ -75,8 +75,22 @@ export function BuyLink({
 }) {
   const classNames = cn("btn-cta", size === "md" && "btn-cta-md", pulse && "btn-cta-pulse", className);
   const icon = size === "md" ? 18 : 22;
-  const content = (
-    <>
+  const anchorRef = useRef<HTMLAnchorElement>(null);
+
+  useEffect(() => {
+    const anchor = anchorRef.current;
+    if (anchor) anchor.href = checkoutHref(window.location.search);
+  }, []);
+
+  return (
+    <a
+      ref={anchorRef}
+      href={CHECKOUT_URL}
+      className={classNames}
+      onClick={(event) => {
+        event.currentTarget.href = checkoutHref(window.location.search);
+      }}
+    >
       <span>{children}</span>
       <svg
         aria-hidden="true"
@@ -91,20 +105,6 @@ export function BuyLink({
       >
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
-    </>
-  );
-
-  if (embedCheckout.enabled) {
-    return (
-      <a href={checkoutHref(window.location.search)} className={classNames}>
-        {content}
-      </a>
-    );
-  }
-
-  return (
-    <a href={CHECKOUT_URL} className={classNames}>
-      {content}
     </a>
   );
 }
