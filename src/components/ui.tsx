@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { CHECKOUT_URL, PRICE, PRICE_FROM, formatBRL } from "../config";
+import { CHECKOUT_URL, PRICE, PRICE_FROM, embedCheckout, formatBRL } from "../config";
+import { checkoutHref } from "../lib/attribution";
 import { cn } from "../lib/cn";
 
 export function Section({
@@ -72,16 +73,15 @@ export function BuyLink({
   size?: "lg" | "md";
   pulse?: boolean;
 }) {
-  return (
-    <a
-      href={CHECKOUT_URL}
-      className={cn("btn-cta", size === "md" && "btn-cta-md", pulse && "btn-cta-pulse", className)}
-    >
+  const classNames = cn("btn-cta", size === "md" && "btn-cta-md", pulse && "btn-cta-pulse", className);
+  const icon = size === "md" ? 18 : 22;
+  const content = (
+    <>
       <span>{children}</span>
       <svg
         aria-hidden="true"
-        width={size === "md" ? 18 : 22}
-        height={size === "md" ? 18 : 22}
+        width={icon}
+        height={icon}
         viewBox="0 0 24 24"
         fill="none"
         stroke="currentColor"
@@ -91,6 +91,20 @@ export function BuyLink({
       >
         <path d="M5 12h14M13 6l6 6-6 6" />
       </svg>
+    </>
+  );
+
+  if (embedCheckout.enabled) {
+    return (
+      <a href={checkoutHref(window.location.search)} className={classNames}>
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <a href={CHECKOUT_URL} className={classNames}>
+      {content}
     </a>
   );
 }

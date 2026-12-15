@@ -1,5 +1,8 @@
-import { PRICE } from "./config";
+import { useEffect } from "react";
+import { embedCheckout, PRICE } from "./config";
 import { copy } from "./content/landing";
+import { CheckoutPage } from "./components/Checkout";
+import { checkoutView } from "./lib/attribution";
 import { Audience } from "./components/Audience";
 import { Author } from "./components/Author";
 import { Bump } from "./components/Bump";
@@ -37,7 +40,18 @@ function JsonLd() {
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
+function CheckoutRedirect() {
+  useEffect(() => {
+    window.location.replace("/#comprar");
+  }, []);
+  return null;
+}
+
 export default function App() {
+  const view = checkoutView(window.location.pathname, embedCheckout.enabled);
+  if (view === "offer") return <CheckoutRedirect />;
+  if (view === "checkout") return <CheckoutPage />;
+
   return (
     <>
       <JsonLd />
