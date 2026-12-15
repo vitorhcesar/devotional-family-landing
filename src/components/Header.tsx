@@ -36,7 +36,7 @@ export function Header() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
         <a href="#topo" className="whitespace-nowrap text-base font-extrabold tracking-tight sm:text-xl">
           <span className="text-blue">Devocional </span>
-          <span className="text-ink">Family</span>
+          <span className="text-brand-red">Family</span>
         </a>
 
         <nav className="hidden items-center gap-4 xl:flex" aria-label="Seções">
