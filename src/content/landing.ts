@@ -181,14 +181,9 @@ export const copy = {
     after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
   },
   checkout: {
-    kicker: "Pagamento",
-    product: "Devocional Family",
-    detail: "E-book com 380 devocionais",
-    optional: "Opcional: Passatempo Cristão para Famílias.",
-    close: "Fechar",
+    back: "Voltar",
     preparing: "Preparando o pagamento para vocês.",
     frameTitle: "Pagamento do Devocional Family",
-    trust: ["Garantia de 7 dias", "Pagamento seguro", "PDF enviado por e-mail"],
   },
   footer: {
     notice:

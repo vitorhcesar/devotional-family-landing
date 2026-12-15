@@ -78,9 +78,7 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <BuyLink className="mt-3" beforeOpen={() => setOpen(false)}>
-            {copy.hero.cta}
-          </BuyLink>
+          <BuyLink className="mt-3">{copy.hero.cta}</BuyLink>
         </nav>
       ) : null}
     </header>

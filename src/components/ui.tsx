@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CHECKOUT_URL, PRICE, PRICE_FROM, embedCheckout, formatBRL } from "../config";
+import { attributionFromBrowser, checkoutHref, rememberVisit } from "../lib/attribution";
 import { cn } from "../lib/cn";
-import { useCheckout } from "./checkout-context";
 
 export function Section({
   id,
@@ -67,15 +67,12 @@ export function BuyLink({
   className,
   size = "lg",
   pulse = false,
-  beforeOpen,
 }: {
   children: ReactNode;
   className?: string;
   size?: "lg" | "md";
   pulse?: boolean;
-  beforeOpen?: () => void;
 }) {
-  const checkout = useCheckout();
   const classNames = cn("btn-cta", size === "md" && "btn-cta-md", pulse && "btn-cta-pulse", className);
   const icon = size === "md" ? 18 : 22;
   const content = (
@@ -97,18 +94,15 @@ export function BuyLink({
     </>
   );
 
-  if (embedCheckout.enabled && checkout) {
+  if (embedCheckout.enabled) {
     return (
-      <button
-        type="button"
+      <a
+        href={checkoutHref(window.location.search)}
         className={classNames}
-        onClick={() => {
-          checkout.open();
-          beforeOpen?.();
-        }}
+        onClick={() => rememberVisit(attributionFromBrowser())}
       >
         {content}
-      </button>
+      </a>
     );
   }
 

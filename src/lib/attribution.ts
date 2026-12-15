@@ -97,6 +97,99 @@ export function withAttribution(embedUrl: string, snapshot: AttributionSnapshot)
   return url.toString();
 }
 
+const VISIT_KEY = "devocional-family-visit";
+
+export type SavedVisit = {
+  referrer: string;
+  landingUrl: string;
+};
+
+export function isCheckoutPath(pathname: string): boolean {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  return path === "/checkout";
+}
+
+/** Leva para /checkout só com utm_*, fbclid e gclid. */
+export function checkoutHref(search: string): string {
+  const params = collectAttribution({
+    search,
+    referrer: "",
+    landingUrl: "",
+    cookie: "",
+  });
+  const query = params.toString();
+  return query ? `/checkout?${query}` : "/checkout";
+}
+
+export function serializeVisit(snapshot: Pick<AttributionSnapshot, "referrer" | "landingUrl">): string {
+  const visit: SavedVisit = {
+    referrer: withoutHash(snapshot.referrer),
+    landingUrl: withoutHash(snapshot.landingUrl),
+  };
+  return JSON.stringify(visit);
+}
+
+export function parseVisit(raw: string | null): SavedVisit | null {
+  if (!raw) return null;
+  try {
+    const data = JSON.parse(raw) as Partial<SavedVisit>;
+    if (!data || typeof data.landingUrl !== "string" || !data.landingUrl) return null;
+    return {
+      referrer: typeof data.referrer === "string" ? data.referrer : "",
+      landingUrl: data.landingUrl,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Se o referrer for a própria landing, ele vira a landing_url. */
+export function landingUrlFromReferrer(referrer: string, fallback: string): string {
+  if (!referrer) return fallback;
+  try {
+    const ref = new URL(referrer);
+    const here = new URL(fallback);
+    if (ref.origin !== here.origin || isCheckoutPath(ref.pathname)) return fallback;
+    ref.hash = "";
+    return ref.toString();
+  } catch {
+    return fallback;
+  }
+}
+
+/** A busca fica a da página /checkout. Referrer e landing vêm da visita salva, se houver. */
+export function attributionForCheckoutPage(browser: AttributionSnapshot, saved: SavedVisit | null): AttributionSnapshot {
+  if (saved?.landingUrl) {
+    return {
+      search: browser.search,
+      cookie: browser.cookie,
+      referrer: saved.referrer,
+      landingUrl: saved.landingUrl,
+    };
+  }
+  return {
+    ...browser,
+    landingUrl: landingUrlFromReferrer(browser.referrer, browser.landingUrl),
+  };
+}
+
+/** Guarda referrer e URL da landing antes de ir para /checkout. */
+export function rememberVisit(snapshot: AttributionSnapshot): void {
+  try {
+    sessionStorage.setItem(VISIT_KEY, serializeVisit(snapshot));
+  } catch {
+    // Navegação privada pode bloquear a sessão. A query da página ainda segue.
+  }
+}
+
+function readSavedVisit(): SavedVisit | null {
+  try {
+    return parseVisit(sessionStorage.getItem(VISIT_KEY));
+  } catch {
+    return null;
+  }
+}
+
 /** Lê a visita atual no navegador. O hash da landing fica de fora. */
 export function attributionFromBrowser(): AttributionSnapshot {
   const landing = new URL(window.location.href);
@@ -107,4 +200,9 @@ export function attributionFromBrowser(): AttributionSnapshot {
     landingUrl: landing.toString(),
     cookie: document.cookie,
   };
+}
+
+/** Atribuição usada pelo iframe em /checkout. */
+export function attributionForCheckout(): AttributionSnapshot {
+  return attributionForCheckoutPage(attributionFromBrowser(), readSavedVisit());
 }

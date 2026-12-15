@@ -1,5 +1,15 @@
 import { describe, expect, test } from "bun:test";
-import { collectAttribution, readCookie, withAttribution } from "./attribution";
+import {
+  attributionForCheckoutPage,
+  checkoutHref,
+  collectAttribution,
+  isCheckoutPath,
+  landingUrlFromReferrer,
+  parseVisit,
+  readCookie,
+  serializeVisit,
+  withAttribution,
+} from "./attribution";
 
 const embed = "https://loja.vitorhcesar.com.br/embed/checkout/devocional-family?produto=devocional-family";
 
@@ -42,6 +52,67 @@ describe("collectAttribution", () => {
   test("não cria parâmetros vazios", () => {
     const params = collectAttribution({ search: "?utm_source=", referrer: "", landingUrl: "", cookie: "" });
     expect([...params.keys()]).toEqual([]);
+  });
+});
+
+describe("checkoutHref", () => {
+  test("mantém utm, fbclid e gclid e descarta o resto", () => {
+    expect(checkoutHref("?utm_source=instagram&utm_medium=cpc&fbclid=fb123&gclid=g456&token=segredo")).toBe(
+      "/checkout?utm_source=instagram&utm_medium=cpc&fbclid=fb123&gclid=g456",
+    );
+    expect(checkoutHref("")).toBe("/checkout");
+    expect(checkoutHref("?utm_source=")).toBe("/checkout");
+  });
+
+  test("reconhece o path com ou sem barra final", () => {
+    expect(isCheckoutPath("/checkout")).toBe(true);
+    expect(isCheckoutPath("/checkout/")).toBe(true);
+    expect(isCheckoutPath("/")).toBe(false);
+    expect(isCheckoutPath("/comprar")).toBe(false);
+  });
+});
+
+describe("visita salva", () => {
+  test("recupera referrer e landing e ignora JSON inválido", () => {
+    const raw = serializeVisit({
+      referrer: "https://instagram.com/p/abc#x",
+      landingUrl: "https://devocional-family.vitorhcesar.com.br/?utm_source=instagram#oferta",
+    });
+    expect(parseVisit(raw)).toEqual({
+      referrer: "https://instagram.com/p/abc",
+      landingUrl: "https://devocional-family.vitorhcesar.com.br/?utm_source=instagram",
+    });
+    expect(parseVisit("não")).toBeNull();
+    expect(parseVisit(null)).toBeNull();
+  });
+
+  test("no checkout a busca da URL vence e a visita salva guarda a origem", () => {
+    const browser = {
+      search: "?utm_source=instagram&fbclid=fb123",
+      referrer: "https://devocional-family.vitorhcesar.com.br/?utm_source=instagram",
+      landingUrl: "http://127.0.0.1:5173/checkout?utm_source=instagram&fbclid=fb123",
+      cookie: "_fbp=fb.1.999",
+    };
+    const saved = {
+      referrer: "https://l.instagram.com/",
+      landingUrl: "https://devocional-family.vitorhcesar.com.br/?utm_source=instagram",
+    };
+    const withSaved = attributionForCheckoutPage(browser, saved);
+    expect(withSaved.search).toBe(browser.search);
+    expect(withSaved.referrer).toBe("https://l.instagram.com/");
+    expect(withSaved.landingUrl).toBe(saved.landingUrl);
+    expect(withSaved.cookie).toBe(browser.cookie);
+
+    const direct = attributionForCheckoutPage(
+      {
+        ...browser,
+        referrer: "https://devocional-family.vitorhcesar.com.br/?utm_source=instagram",
+        landingUrl: "https://devocional-family.vitorhcesar.com.br/checkout?utm_source=instagram&fbclid=fb123",
+      },
+      null,
+    );
+    expect(direct.landingUrl).toBe("https://devocional-family.vitorhcesar.com.br/?utm_source=instagram");
+    expect(landingUrlFromReferrer("https://loja.vitorhcesar.com.br/x", browser.landingUrl)).toBe(browser.landingUrl);
   });
 });
 

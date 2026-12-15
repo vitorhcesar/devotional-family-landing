@@ -1,6 +1,7 @@
 import { PRICE } from "./config";
 import { copy } from "./content/landing";
-import { CheckoutProvider } from "./components/Checkout";
+import { CheckoutPage } from "./components/Checkout";
+import { isCheckoutPath } from "./lib/attribution";
 import { Audience } from "./components/Audience";
 import { Author } from "./components/Author";
 import { Bump } from "./components/Bump";
@@ -39,8 +40,10 @@ function JsonLd() {
 }
 
 export default function App() {
+  if (isCheckoutPath(window.location.pathname)) return <CheckoutPage />;
+
   return (
-    <CheckoutProvider>
+    <>
       <JsonLd />
       <a className="skip-link" href="#conteudo">
         Ir para o conteúdo
@@ -63,6 +66,6 @@ export default function App() {
         <FinalCta />
       </main>
       <Footer />
-    </CheckoutProvider>
+    </>
   );
 }

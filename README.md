@@ -28,12 +28,12 @@ Os preços e o link de compra ficam em `src/config.ts`:
 
 Os textos da página ficam em `src/content/landing.ts`.
 
-## Checkout embutido
+## Checkout em /checkout
 
-`embedCheckout` em `src/config.ts` prepara o pagamento na própria página.
+`embedCheckout` em `src/config.ts` prepara o pagamento em tela cheia.
 
 - `enabled` sai desligado. Os botões continuam em `CHECKOUT_URL`.
-- Nos previews da Vercel, `VITE_EMBED_CHECKOUT=true` liga a área. `false` desliga mesmo no preview.
-- `url` fica vazia até a loja publicar o embed. Enquanto isso, a área mostra um esqueleto. `VITE_EMBED_CHECKOUT_URL` substitui a constante quando estiver preenchida.
-- O clique leva ao pagamento ao lado da oferta no desktop e em tela cheia no celular.
-- A URL do iframe recebe `utm_*`, `fbclid`, `gclid`, os cookies `_fbp` e `_fbc`, `referrer` e `landing_url`.
+- Nos previews da Vercel, `VITE_EMBED_CHECKOUT=true` leva os botões para `/checkout`, preservando `utm_*`, `fbclid` e `gclid`.
+- `url` fica vazia até a loja publicar o embed. Enquanto isso, `/checkout` mostra o esqueleto em tela cheia. `VITE_EMBED_CHECKOUT_URL` substitui a constante quando estiver preenchida.
+- O iframe ocupa a viewport. A `src` recebe `utm_*`, `fbclid`, `gclid`, os cookies `_fbp` e `_fbc`, o referrer original e `landing_url`.
+- A Vercel reescreve caminhos desconhecidos para `index.html`, então atualizar `/checkout` não devolve 404.
