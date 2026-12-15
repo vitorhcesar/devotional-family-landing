@@ -180,6 +180,16 @@ export const copy = {
     cta: "Quero edificar meu filho em casa",
     after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
   },
+  checkout: {
+    kicker: "Pagamento",
+    product: "Devocional Family",
+    detail: "E-book com 380 devocionais",
+    optional: "Opcional: Passatempo Cristão para Famílias.",
+    close: "Fechar",
+    preparing: "Preparando o pagamento para vocês.",
+    frameTitle: "Pagamento do Devocional Family",
+    trust: ["Garantia de 7 dias", "Pagamento seguro", "PDF enviado por e-mail"],
+  },
   footer: {
     notice:
       "Texto bíblico de 1 Pedro extraído da Nova Versão Internacional (NVI)®. Copyright © 1993, 2000, 2011 by Biblica, Inc.® Usado com permissão da Biblica, Inc.® Todos os direitos reservados no mundo inteiro.",

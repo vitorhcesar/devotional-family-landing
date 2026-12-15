@@ -1,5 +1,6 @@
 import { copy } from "../content/landing";
 import { IconCheck } from "./Icons";
+import { CheckoutDock } from "./Checkout";
 import { BuyLink, PriceStack, Section, Title } from "./ui";
 
 export function Offer() {
@@ -36,6 +37,7 @@ export function Offer() {
           </div>
         </div>
       </div>
+      <CheckoutDock />
     </Section>
   );
 }

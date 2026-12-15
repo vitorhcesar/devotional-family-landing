@@ -1,5 +1,6 @@
 import { PRICE } from "./config";
 import { copy } from "./content/landing";
+import { CheckoutProvider } from "./components/Checkout";
 import { Audience } from "./components/Audience";
 import { Author } from "./components/Author";
 import { Bump } from "./components/Bump";
@@ -39,7 +40,7 @@ function JsonLd() {
 
 export default function App() {
   return (
-    <>
+    <CheckoutProvider>
       <JsonLd />
       <a className="skip-link" href="#conteudo">
         Ir para o conteúdo
@@ -62,6 +63,6 @@ export default function App() {
         <FinalCta />
       </main>
       <Footer />
-    </>
+    </CheckoutProvider>
   );
 }

@@ -1,0 +1,110 @@
+const SHORT_VALUE = 400;
+const LONG_VALUE = 1500;
+const MAX_KEY = 40;
+
+const CLICK_IDS = new Set(["fbclid", "gclid"]);
+
+export type AttributionSnapshot = {
+  search: string;
+  referrer: string;
+  landingUrl: string;
+  cookie: string;
+};
+
+function clip(value: string, max: number): string {
+  return value.length <= max ? value : value.slice(0, max);
+}
+
+function clean(value: string): string {
+  return value.trim();
+}
+
+/** Lê um cookie não HttpOnly do cabeçalho `document.cookie`. */
+export function readCookie(cookieHeader: string, name: string): string | null {
+  if (!cookieHeader || !name) return null;
+  for (const part of cookieHeader.split(";")) {
+    const trimmed = part.trim();
+    if (!trimmed) continue;
+    const eq = trimmed.indexOf("=");
+    if (eq <= 0) continue;
+    if (trimmed.slice(0, eq) !== name) continue;
+    const raw = trimmed.slice(eq + 1);
+    if (!raw) return null;
+    try {
+      return decodeURIComponent(raw);
+    } catch {
+      return raw;
+    }
+  }
+  return null;
+}
+
+function withoutHash(value: string): string {
+  const trimmed = clean(value);
+  if (!trimmed) return "";
+  try {
+    const url = new URL(trimmed);
+    url.hash = "";
+    return url.toString();
+  } catch {
+    return trimmed.split("#")[0] ?? "";
+  }
+}
+
+/**
+ * Monta os parâmetros de atribuição da visita.
+ * Encaminha utm_*, fbclid, gclid, os cookies _fbp e _fbc, o referrer e a URL da landing.
+ */
+export function collectAttribution(snapshot: AttributionSnapshot): URLSearchParams {
+  const params = new URLSearchParams();
+  const incoming = new URLSearchParams(snapshot.search);
+
+  for (const [key, raw] of incoming) {
+    if (!key || key.length > MAX_KEY) continue;
+    const isUtm = key.startsWith("utm_") && key.length > 4;
+    if (!isUtm && !CLICK_IDS.has(key)) continue;
+    const value = clean(raw);
+    if (!value || params.has(key)) continue;
+    params.set(key, clip(value, SHORT_VALUE));
+  }
+
+  const fbp = readCookie(snapshot.cookie, "_fbp");
+  const fbc = readCookie(snapshot.cookie, "_fbc");
+  if (fbp) params.set("_fbp", clip(fbp, SHORT_VALUE));
+  if (fbc) params.set("_fbc", clip(fbc, SHORT_VALUE));
+
+  const referrer = withoutHash(snapshot.referrer);
+  const landing = withoutHash(snapshot.landingUrl);
+  if (referrer) params.set("referrer", clip(referrer, LONG_VALUE));
+  if (landing) params.set("landing_url", clip(landing, LONG_VALUE));
+
+  return params;
+}
+
+/** Anexa a atribuição na URL do iframe. Devolve null se a URL do embed não for https. */
+export function withAttribution(embedUrl: string, snapshot: AttributionSnapshot): string | null {
+  let url: URL;
+  try {
+    url = new URL(embedUrl);
+  } catch {
+    return null;
+  }
+  if (url.protocol !== "https:" || url.username || url.password) return null;
+
+  for (const [key, value] of collectAttribution(snapshot)) {
+    url.searchParams.set(key, value);
+  }
+  return url.toString();
+}
+
+/** Lê a visita atual no navegador. O hash da landing fica de fora. */
+export function attributionFromBrowser(): AttributionSnapshot {
+  const landing = new URL(window.location.href);
+  landing.hash = "";
+  return {
+    search: window.location.search,
+    referrer: document.referrer,
+    landingUrl: landing.toString(),
+    cookie: document.cookie,
+  };
+}
