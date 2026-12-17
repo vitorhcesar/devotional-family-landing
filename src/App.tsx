@@ -2,6 +2,7 @@ import { PRICE } from "./config";
 import { copy } from "./content/landing";
 import { Audience } from "./components/Audience";
 import { Author } from "./components/Author";
+import { Consent } from "./components/Consent";
 import { Bump } from "./components/Bump";
 import { Different } from "./components/Different";
 import { Faq } from "./components/Faq";
@@ -62,6 +63,7 @@ export default function App() {
         <FinalCta />
       </main>
       <Footer />
+      <Consent />
     </>
   );
 }
