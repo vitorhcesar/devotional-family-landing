@@ -5,7 +5,7 @@
  * InitiateCheckout e Purchase ficam só no checkout dedicado da loja.
  */
 
-export const DEFAULT_META_PIXEL_ID = "1161417736281655";
+export const DEFAULT_META_PIXEL_ID = "1778024929961093";
 export const META_PIXEL_SCRIPT_URL = "https://connect.facebook.net/en_US/fbevents.js";
 export const CONSENT_STORAGE_KEY = "devocional-family-cookies";
 
@@ -37,7 +37,7 @@ export interface PixelWindow {
   document: Pick<Document, "createElement" | "getElementsByTagName" | "head">;
 }
 
-/** Usa VITE_META_PIXEL_ID quando for um ID válido; senão, o pixel VH Store. */
+/** Usa VITE_META_PIXEL_ID quando for um ID válido; senão, o pixel exclusivo do Devocional Family. */
 export function resolvePixelId(raw: unknown): string {
   const id = typeof raw === "string" ? raw.trim() : "";
   return /^\d{5,20}$/.test(id) ? id : DEFAULT_META_PIXEL_ID;

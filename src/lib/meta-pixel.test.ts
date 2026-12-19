@@ -36,11 +36,11 @@ describe("resolvePixelId", () => {
   test("usa o ID da variável quando é válido", () => {
     expect(resolvePixelId(" 123456789 ")).toBe("123456789");
   });
-  test("cai no pixel VH Store quando falta ou é inválido", () => {
+  test("cai no pixel exclusivo do Devocional Family quando falta ou é inválido", () => {
     expect(resolvePixelId(undefined)).toBe(DEFAULT_META_PIXEL_ID);
     expect(resolvePixelId("")).toBe(DEFAULT_META_PIXEL_ID);
     expect(resolvePixelId("abc")).toBe(DEFAULT_META_PIXEL_ID);
-    expect(DEFAULT_META_PIXEL_ID).toBe("1161417736281655");
+    expect(DEFAULT_META_PIXEL_ID).toBe("1778024929961093");
   });
 });
 
@@ -68,7 +68,7 @@ describe("startMetaPixel", () => {
     expect(scripts[0].async).toBe(true);
     expect(scripts[0].src).toBe(META_PIXEL_SCRIPT_URL);
     expect(win.fbq?.queue).toEqual([
-      ["init", "1161417736281655"],
+      ["init", "1778024929961093"],
       ["track", "PageView"],
       [
         "track",
@@ -108,6 +108,6 @@ describe("startMetaPixel", () => {
     win.fbq = ((...args: unknown[]) => void calls.push(args)) as PixelWindow["fbq"];
     startMetaPixel(win, DEFAULT_META_PIXEL_ID);
     expect(scripts).toHaveLength(0);
-    expect(calls.map((c) => c[1])).toEqual(["1161417736281655", "PageView", "ViewContent"]);
+    expect(calls.map((c) => c[1])).toEqual(["1778024929961093", "PageView", "ViewContent"]);
   });
 });
