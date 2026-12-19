@@ -180,6 +180,9 @@ export const copy = {
     cta: "Quero edificar meu filho em casa",
     after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
   },
+  floatingCta: {
+    cta: "Quero o Devocional",
+  },
   footer: {
     notice:
       "Texto bíblico de 1 Pedro extraído da Nova Versão Internacional (NVI)®. Copyright © 1993, 2000, 2011 by Biblica, Inc.® Usado com permissão da Biblica, Inc.® Todos os direitos reservados no mundo inteiro.",

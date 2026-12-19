@@ -12,8 +12,12 @@ const links = [
   { href: "#faq", label: "Dúvidas" },
 ];
 
-export function Header() {
+export function Header({ onMenuOpenChange }: { onMenuOpenChange?: (open: boolean) => void }) {
   const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    onMenuOpenChange?.(open);
+  }, [open, onMenuOpenChange]);
 
   useEffect(() => {
     if (!open) return;
