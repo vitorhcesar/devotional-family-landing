@@ -6,7 +6,7 @@ const afterTones = ["sky", "blue"] as const;
 
 export function Hero() {
   return (
-    <section id="topo" className="relative overflow-hidden px-5 pb-12 pt-6 sm:px-8 md:pb-24 md:pt-16">
+    <section id="topo" className="relative overflow-hidden px-5 pb-12 pt-6 sm:px-8 md:pb-20 md:pt-14">
       <div className="relative mx-auto grid max-w-6xl items-center gap-4 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-8">
         <div className="text-center lg:text-left">
           <ul className="flex flex-wrap items-center justify-center gap-2 lg:justify-start">
