@@ -15,6 +15,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-bottom: 5.5rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -250,11 +251,11 @@ dialog::backdrop {
 .floating-cta-dock {
   position: fixed;
   z-index: 30;
-  inset-inline: 0;
+  inset-inline: auto max(0.85rem, env(safe-area-inset-right, 0px));
   bottom: 0;
   display: flex;
-  justify-content: center;
-  padding: 0 1rem max(0.75rem, env(safe-area-inset-bottom, 0px));
+  justify-content: flex-end;
+  padding: 0 0 max(0.75rem, env(safe-area-inset-bottom, 0px));
   pointer-events: none;
 }
 
@@ -263,7 +264,7 @@ dialog::backdrop {
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  max-width: min(100%, 20.5rem);
+  max-width: min(calc(100vw - 1.7rem), 20.5rem);
   min-height: 3rem;
   padding: 0.55rem 1.05rem 0.55rem 1.15rem;
   border: 2px solid #101820;
@@ -322,7 +323,6 @@ dialog::backdrop {
 @media (min-width: 768px) {
   .floating-cta-dock {
     inset-inline: auto max(1.25rem, env(safe-area-inset-right, 0px));
-    justify-content: flex-end;
     padding: 0 0 max(1.25rem, env(safe-area-inset-bottom, 0px));
   }
 }
