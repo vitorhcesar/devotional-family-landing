@@ -10,8 +10,9 @@ import {
 
 const PIXEL_ID = resolvePixelId(import.meta.env.VITE_META_PIXEL_ID);
 
-export function Consent() {
+export function Consent({ onBannerChange }: { onBannerChange?: (visible: boolean) => void }) {
   const [choice, setChoice] = useState<ConsentChoice | "initial">("initial");
+  const bannerVisible = choice === "initial" || choice === "pending";
 
   useEffect(() => {
     let storage: Storage | undefined;
@@ -22,6 +23,10 @@ export function Consent() {
     }
     setChoice(readConsent(storage));
   }, []);
+
+  useEffect(() => {
+    onBannerChange?.(bannerVisible);
+  }, [bannerVisible, onBannerChange]);
 
   useEffect(() => {
     if (choice !== "accepted") return;

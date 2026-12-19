@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { PRICE } from "./config";
 import { copy } from "./content/landing";
 import { Audience } from "./components/Audience";
@@ -7,6 +8,7 @@ import { Bump } from "./components/Bump";
 import { Different } from "./components/Different";
 import { Faq } from "./components/Faq";
 import { FinalCta } from "./components/FinalCta";
+import { FloatingCta } from "./components/FloatingCta";
 import { Footer } from "./components/Footer";
 import { Header } from "./components/Header";
 import { Hero } from "./components/Hero";
@@ -39,13 +41,16 @@ function JsonLd() {
 }
 
 export default function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [consentBlocking, setConsentBlocking] = useState(true);
+
   return (
     <>
       <JsonLd />
       <a className="skip-link" href="#conteudo">
         Ir para o conteúdo
       </a>
-      <Header />
+      <Header onMenuOpenChange={setMenuOpen} />
       <main id="conteudo">
         <Hero />
         <Pains />
@@ -63,7 +68,8 @@ export default function App() {
         <FinalCta />
       </main>
       <Footer />
-      <Consent />
+      <FloatingCta consentBlocking={consentBlocking} menuOpen={menuOpen} />
+      <Consent onBannerChange={setConsentBlocking} />
     </>
   );
 }

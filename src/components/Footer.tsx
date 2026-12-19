@@ -2,7 +2,7 @@ import { copy } from "../content/landing";
 
 export function Footer() {
   return (
-    <footer className="px-5 py-10 sm:px-8">
+    <footer id="rodape" className="px-5 py-10 sm:px-8">
       <div className="mx-auto max-w-4xl text-center">
         <p className="font-extrabold">
           <span className="text-blue">Devocional </span>
