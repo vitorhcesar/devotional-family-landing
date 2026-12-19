@@ -1,8 +1,10 @@
 import { copy } from "../content/landing";
+import { cn } from "../lib/cn";
+import { sectionSpacingClass } from "./ui";
 
 export function Faq() {
   return (
-    <section id="faq" aria-label="Perguntas frequentes" className="bg-white/75 px-5 py-20 sm:px-8 md:py-28">
+    <section id="faq" aria-label="Perguntas frequentes" className={cn(sectionSpacingClass, "bg-white/75")}>
       <div className="mx-auto grid max-w-4xl gap-4">
         {copy.faq.map((item, index) => (
           <article

@@ -1,11 +1,12 @@
 import { copy } from "../content/landing";
-import { BuyLink, PriceLine, Seal, Title } from "./ui";
+import { cn } from "../lib/cn";
+import { BuyLink, PriceLine, Seal, Title, sectionSpacingClass } from "./ui";
 
 const tones = ["white", "sun"] as const;
 
 export function FinalCta() {
   return (
-    <section id="comecar" aria-labelledby="final-titulo" className="relative overflow-hidden bg-blue-deep px-5 py-20 text-white sm:px-8 md:py-28">
+    <section id="comecar" aria-labelledby="final-titulo" className={cn(sectionSpacingClass, "relative overflow-hidden bg-blue-deep text-white")}>
       <div aria-hidden="true" className="pointer-events-none absolute inset-0">
         <span className="drift absolute left-[5%] top-8 size-3 rounded-full bg-sun" />
         <span className="drift absolute right-[6%] top-12 size-4 rounded-full bg-white" />

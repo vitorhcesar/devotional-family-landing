@@ -3,6 +3,9 @@ import { CHECKOUT_URL, PRICE, PRICE_FROM, formatBRL } from "../config";
 import { checkoutHref } from "../lib/attribution";
 import { cn } from "../lib/cn";
 
+/** Padding horizontal/vertical compartilhado entre blocos da landing (mobile mais compacto, desktop arejado). */
+export const sectionSpacingClass = "px-5 py-12 sm:px-8 md:py-20";
+
 export function Section({
   id,
   children,
@@ -15,7 +18,7 @@ export function Section({
   labelledBy?: string;
 }) {
   return (
-    <section id={id} aria-labelledby={labelledBy} className={cn("px-5 py-20 sm:px-8 md:py-28", className)}>
+    <section id={id} aria-labelledby={labelledBy} className={cn(sectionSpacingClass, className)}>
       <div className="mx-auto w-full max-w-6xl">{children}</div>
     </section>
   );
