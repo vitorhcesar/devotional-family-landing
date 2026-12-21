@@ -2,7 +2,6 @@ import type { CSSProperties } from "react";
 import { copy } from "../content/landing";
 import { cn } from "../lib/cn";
 import { BuyLink, Eyebrow, PriceLine, Seal, Title, sectionSpacingClass } from "./ui";
-import { Reveal } from "./Reveal";
 
 const tones = ["white", "sun"] as const;
 const rainColumns = [4, 16, 29, 44, 58, 73, 88];
@@ -38,7 +37,7 @@ export function FinalCta() {
         <span className="drift absolute right-[12%] bottom-12 size-3 rounded-full bg-sun" />
       </div>
 
-      <Reveal className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
+      <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
         <Eyebrow light>Seu próximo passo</Eyebrow>
         <Title id="final-titulo" className="text-white">
           {copy.finalCta.title}
@@ -73,7 +72,7 @@ export function FinalCta() {
             ))}
           </ul>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

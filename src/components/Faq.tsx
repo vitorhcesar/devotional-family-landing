@@ -1,7 +1,6 @@
 import { useState, type KeyboardEvent } from "react";
 import { copy } from "../content/landing";
 import { Eyebrow, Title, sectionSpacingClass } from "./ui";
-import { Reveal } from "./Reveal";
 
 /** Acordeão com navegação por setas, como na referência. */
 export function Faq() {
@@ -26,10 +25,8 @@ export function Faq() {
   return (
     <section id="faq" aria-labelledby="faq-titulo" className={`${sectionSpacingClass} bg-white scroll-mt-4`}>
       <div className="mx-auto w-full max-w-3xl">
-        <Reveal>
-          <Eyebrow>Dúvidas</Eyebrow>
-          <Title id="faq-titulo">Perguntas frequentes</Title>
-        </Reveal>
+        <Eyebrow>Dúvidas</Eyebrow>
+        <Title id="faq-titulo">Perguntas frequentes</Title>
         <div className="mt-8 divide-y divide-blue/15 border-y border-blue/15 sm:mt-12" onKeyDown={onKeyDown}>
           {copy.faq.map((item, index) => {
             const isOpen = open === index;

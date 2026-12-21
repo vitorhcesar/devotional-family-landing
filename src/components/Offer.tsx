@@ -2,7 +2,6 @@ import { PRICE, PRICE_FROM, formatBRL } from "../config";
 import { copy } from "../content/landing";
 import { IconCheck } from "./Icons";
 import { BuyLink, Eyebrow, Section, Title } from "./ui";
-import { Reveal } from "./Reveal";
 
 function offerDiscount() {
   if (PRICE == null || PRICE_FROM == null || PRICE_FROM <= PRICE) return null;
@@ -28,14 +27,14 @@ export function Offer() {
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_42%,rgba(255,212,0,0.18),transparent_58%)]"
       />
 
-      <Reveal className="relative">
+      <div className="relative">
         <Eyebrow light>Oferta</Eyebrow>
         <Title id="oferta-titulo" className="text-white">
           {copy.offer.title}
         </Title>
-      </Reveal>
+      </div>
 
-      <Reveal className="relative mt-8 sm:mt-12">
+      <div className="relative mt-8 sm:mt-12">
         <article className="offer-card mx-auto max-w-5xl">
           {discount ? (
             <p className="offer-card-stamp">
@@ -100,7 +99,7 @@ export function Offer() {
             </div>
           </div>
         </article>
-      </Reveal>
+      </div>
     </Section>
   );
 }

@@ -1,5 +1,4 @@
 import { copy } from "../content/landing";
-import { Reveal } from "./Reveal";
 
 /** Selo de 7 dias com anel que se fecha ao entrar na tela (com movimento permitido). */
 export function Guarantee() {
@@ -10,7 +9,7 @@ export function Guarantee() {
       className="relative overflow-hidden bg-blue px-5 py-12 text-white sm:px-8 sm:py-14 md:py-20"
     >
       <div aria-hidden="true" className="pointer-events-none absolute inset-y-0 left-1/2 w-[120%] -translate-x-1/2 bg-[radial-gradient(ellipse,rgba(255,255,255,0.14),transparent_60%)]" />
-      <Reveal className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center sm:gap-8 md:flex-row md:gap-10 md:text-left">
+      <div className="relative mx-auto flex w-full max-w-4xl flex-col items-center gap-6 text-center sm:gap-8 md:flex-row md:gap-10 md:text-left">
         <div className="relative size-28 shrink-0 sm:size-36">
           <svg viewBox="0 0 120 120" className="absolute inset-0 h-full w-full" aria-hidden="true">
             <circle cx="60" cy="60" r="46" fill="#0c4cb5" />
@@ -31,7 +30,7 @@ export function Guarantee() {
           </h2>
           <p className="mt-3 text-[15px] leading-relaxed text-white/90 sm:mt-4 sm:text-lg">{copy.guarantee.text}</p>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }
