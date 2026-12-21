@@ -1,23 +1,40 @@
 import { copy, devPages } from "../content/landing";
 import { Gallery } from "./Gallery";
-import { Section, Title } from "./ui";
+import { Eyebrow, Section, Title } from "./ui";
+import { Reveal } from "./Reveal";
 
-const tones = ["bg-blue-deep text-white", "bg-sun text-ink", "bg-ink text-white", "bg-blue text-white", "bg-butter text-ink"];
+const tones = [
+  "bg-blue text-white",
+  "bg-sun text-ink",
+  "bg-ink text-white",
+  "bg-blue-deep text-white",
+  "bg-butter text-ink",
+];
 
 export function Inside() {
   return (
-    <Section id="por-dentro" className="bg-sky" labelledBy="dentro-titulo">
-      <Title id="dentro-titulo">{copy.inside.title}</Title>
-      <ul className="mx-auto mt-10 flex max-w-4xl flex-wrap justify-center gap-3">
-        {copy.inside.items.map((item, index) => (
-          <li key={item} className={`rounded-full px-5 py-3 text-center text-base font-bold sm:text-lg ${tones[index]}`}>
-            {item}
-          </li>
-        ))}
-      </ul>
-      <div className="mt-12">
+    <Section id="por-dentro" className="bg-white" labelledBy="dentro-titulo">
+      <Reveal>
+        <Eyebrow>Por dentro</Eyebrow>
+        <Title id="dentro-titulo">{copy.inside.title}</Title>
+      </Reveal>
+
+      <Reveal className="mt-10">
+        <ul className="mx-auto flex max-w-4xl flex-wrap justify-center gap-3">
+          {copy.inside.items.map((item, index) => (
+            <li
+              key={item}
+              className={`rounded-full px-5 py-2.5 text-center text-base font-bold shadow-sm sm:text-lg ${tones[index]}`}
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Reveal>
+
+      <Reveal className="mt-14">
         <Gallery shots={devPages} className="sm:grid-cols-3 lg:grid-cols-6" />
-      </div>
+      </Reveal>
     </Section>
   );
 }

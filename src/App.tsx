@@ -10,7 +10,7 @@ import { Faq } from "./components/Faq";
 import { FinalCta } from "./components/FinalCta";
 import { FloatingCta } from "./components/FloatingCta";
 import { Footer } from "./components/Footer";
-import { Header } from "./components/Header";
+import { Guarantee } from "./components/Guarantee";
 import { Hero } from "./components/Hero";
 import { How } from "./components/How";
 import { Inside } from "./components/Inside";
@@ -18,6 +18,7 @@ import { Offer } from "./components/Offer";
 import { Pains } from "./components/Pains";
 import { PrintBind } from "./components/PrintBind";
 import { Solution } from "./components/Solution";
+import { Stats } from "./components/Stats";
 import { Why } from "./components/Why";
 
 function JsonLd() {
@@ -41,7 +42,6 @@ function JsonLd() {
 }
 
 export default function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
   const [consentBlocking, setConsentBlocking] = useState(true);
 
   return (
@@ -50,9 +50,9 @@ export default function App() {
       <a className="skip-link" href="#conteudo">
         Ir para o conteúdo
       </a>
-      <Header onMenuOpenChange={setMenuOpen} />
       <main id="conteudo">
         <Hero />
+        <Stats />
         <Pains />
         <Solution />
         <Different />
@@ -64,11 +64,12 @@ export default function App() {
         <Bump />
         <Offer />
         <Author />
+        <Guarantee />
         <Faq />
         <FinalCta />
       </main>
       <Footer />
-      <FloatingCta consentBlocking={consentBlocking} menuOpen={menuOpen} />
+      <FloatingCta consentBlocking={consentBlocking} menuOpen={false} />
       <Consent onBannerChange={setConsentBlocking} />
     </>
   );

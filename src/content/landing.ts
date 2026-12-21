@@ -8,13 +8,50 @@ const bump = BUMP_PRICE != null ? formatBRL(BUMP_PRICE) : "";
  * Preços entram a partir de src/config.ts.
  */
 export const copy = {
+  marquee: [
+    "380 devocionais",
+    "1 Pedro (NVI)",
+    "Para pais e filhos",
+    "Perguntas que fazem pensar",
+    "Atividades para fazer juntos",
+    "PDF para imprimir",
+    "Acesso imediato",
+  ],
+  /** Palavras que caem no fundo do hero e da chamada final (equivalente ao código da referência). */
+  rain: [
+    "1 Pedro 1:3",
+    "esperança viva",
+    "graça",
+    "fé",
+    "oração",
+    "família",
+    "Palavra",
+    "amor",
+    "1 Pedro 2:2",
+    "confiança",
+    "em casa",
+    "juntos",
+  ],
+  stats: [
+    { value: 380, label: "devocionais prontos" },
+    { value: 1, label: "livro: 1 Pedro" },
+    { value: 6, label: "anos: idade mínima" },
+    { value: 7, label: "dias de garantia" },
+  ],
   hero: {
+    eyebrow: "Devocional em PDF para pais e filhos",
+    /** Trecho da headline que recebe o destaque amarelo. */
+    highlight: "Palavra de Deus",
+    anchor: "Ver o que tem dentro",
     seals: [
-      "Mais profundo que os devocionais infantis comuns",
       "A partir de 6 anos",
+      // "Mais profundo que os devocionais infantis comuns",
+      "Feito para seu filho entender e pensar sobre a fé",
     ],
-    headline: "Pais, que seu filho ouça a Palavra de Deus pela voz de vocês.",
-    sub: "380 devocionais em 1 Pedro, já prontos, para pai e mãe lerem com o filho. Mais que uma historinha: aqui ele entende o evangelho e aprende a pensar sobre a fé.",
+    // headline: "Seu filho precisa ouvir a Palavra de Deus pela sua voz",
+    // sub: "380 devocionais em 1 Pedro, prontos para você ler com seu filho. Mais que uma historinha: aqui ele entende o evangelho e aprende a pensar sobre a fé.",
+    headline: "Seu filho precisa ouvir a Palavra de Deus pela sua voz",
+    sub: "Sem tempo para preparar uma palavra ou explicar o texto? O Devocional Family tem 380 devocionais baseados em 1 Pedro, prontos para você ler com seu filho.",
     cta: "Quero edificar meu filho em casa",
     after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
   },
@@ -179,6 +216,10 @@ export const copy = {
     text: "Comecem hoje, dentro de casa, com a voz de vocês.",
     cta: "Quero edificar meu filho em casa",
     after: ["Acesso imediato após a compra", "Garantia de 7 dias"],
+  },
+  guarantee: {
+    title: "Compre com tranquilidade",
+    text: "Se você se arrepender, tem 7 dias de garantia. A decisão fica sem risco para a sua família.",
   },
   floatingCta: {
     cta: "Quero o Devocional",
