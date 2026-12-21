@@ -38,7 +38,7 @@ export function Hero() {
       id="topo"
       ref={ref}
       aria-labelledby="hero-titulo"
-      className="hero-bg relative isolate overflow-hidden pb-0 text-white md:pb-28"
+      className="hero-bg relative isolate overflow-hidden pb-14 text-white md:pb-28"
     >
       <div className="mesh" aria-hidden="true">
         <i />
@@ -65,7 +65,7 @@ export function Hero() {
       <div className="grid-bg" aria-hidden="true" />
       <div className="spot" aria-hidden="true" />
 
-      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-5 px-5 pt-6 sm:px-8 md:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-[minmax(0,1fr)] items-center gap-2 px-5 pt-6 sm:gap-5 sm:px-8 md:pt-16 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:gap-12">
         <figure className="stage order-1 mx-auto w-full max-w-[30rem] lg:order-2 lg:aspect-[5/6]">
           <div className="tilt relative lg:absolute lg:inset-0">
             <div
@@ -113,7 +113,7 @@ export function Hero() {
 
           <h1
             id="hero-titulo"
-            className="mt-2 text-balance text-[2.05rem] font-extrabold leading-[1.18] tracking-tight sm:text-6xl lg:mt-6 lg:text-[3.9rem] lg:leading-[1.16]"
+            className="mt-0 text-balance text-[2.05rem] font-extrabold leading-[1.18] tracking-tight sm:mt-2 sm:text-6xl lg:mt-6 lg:text-[3.9rem] lg:leading-[1.16]"
           >
             {copy.hero.headline}
           </h1>
@@ -122,7 +122,7 @@ export function Hero() {
             {copy.hero.sub}
           </p>
 
-          <ul className="mt-4 flex flex-wrap items-center justify-center gap-2 lg:mt-6 lg:justify-start">
+          <ul className="mt-4 hidden flex-wrap items-center justify-center gap-2 lg:flex lg:mt-6 lg:justify-start">
             {copy.hero.seals.map((seal, index) => (
               <Seal key={seal} tone={sealTones[index] ?? "white"}>
                 {seal}
@@ -147,7 +147,7 @@ export function Hero() {
                 ))}
               </ul>
             </div>
-            <a className="scroll-link" href="#por-dentro">
+            <a className="scroll-link max-lg:mb-1" href="#por-dentro">
               {copy.hero.anchor} ↓
             </a>
           </div>

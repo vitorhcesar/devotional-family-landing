@@ -181,23 +181,3 @@ export function PriceLine({ tone = "default" }: { tone?: "default" | "inverse" }
     </p>
   );
 }
-
-export function PriceStack({ tone = "default" }: { tone?: "default" | "inverse" }) {
-  if (PRICE == null) return null;
-  const current = formatBRL(PRICE);
-  const from = PRICE_FROM != null && PRICE_FROM !== PRICE ? formatBRL(PRICE_FROM) : null;
-  const inverse = tone === "inverse";
-
-  return (
-    <p className="flex flex-col items-center gap-1">
-      {from ? (
-        <span className={cn("text-lg font-semibold line-through decoration-2", inverse ? "text-white/75" : "text-muted")}>
-          De {from}
-        </span>
-      ) : null}
-      <span className={cn("text-5xl font-extrabold tracking-tight sm:text-6xl", inverse ? "text-white" : "text-sun")}>
-        Por {current}
-      </span>
-    </p>
-  );
-}
