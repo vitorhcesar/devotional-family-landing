@@ -17,7 +17,7 @@ function Count({ value }: { value: number }) {
     const run = () => {
       const start = performance.now();
       const tick = (now: number) => {
-        const progress = Math.min(1, (now - start) / 1100);
+        const progress = Math.min(1, (now - start) / 420);
         const eased = 1 - (1 - progress) ** 3;
         setCurrent(Math.round(value * eased));
         if (progress < 1) frame = requestAnimationFrame(tick);
@@ -32,7 +32,7 @@ function Count({ value }: { value: number }) {
         run();
         observer.disconnect();
       },
-      { threshold: 0.35 },
+      { threshold: 0.1 },
     );
     observer.observe(el);
     return () => {

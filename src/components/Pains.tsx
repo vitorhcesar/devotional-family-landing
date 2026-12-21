@@ -18,7 +18,7 @@ export function Pains() {
           return (
             <li key={item}>
               <Reveal
-                delay={index * 0.08}
+                delay={index * 0.03}
                 className="flex h-full items-center gap-3 rounded-2xl bg-white p-4 shadow-[0_12px_32px_-16px_rgba(12,76,181,0.35)] ring-1 ring-blue/10 sm:gap-4 sm:rounded-3xl sm:p-6"
               >
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-blue text-white sm:size-12 sm:rounded-2xl">

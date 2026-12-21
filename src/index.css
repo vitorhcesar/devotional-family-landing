@@ -860,10 +860,10 @@ html.motion .gallery-dialog.is-ready .gallery-track {
 
 html.motion .reveal {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(14px);
   transition:
-    opacity 0.7s cubic-bezier(0.19, 1, 0.22, 1),
-    transform 0.7s cubic-bezier(0.19, 1, 0.22, 1);
+    opacity 0.28s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.28s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 html.motion .reveal.is-in {
@@ -1000,7 +1000,7 @@ html.motion .eyebrow .dot {
 html.motion .steps-stroke {
   stroke-dasharray: 1;
   stroke-dashoffset: 1;
-  animation: draw 1.8s ease forwards;
+  animation: draw 0.55s ease forwards;
 }
 
 @keyframes draw {
@@ -1011,7 +1011,7 @@ html.motion .steps-stroke {
 
 html.motion .seal-ring {
   stroke-dashoffset: 1;
-  animation: draw 2s ease forwards;
+  animation: draw 0.6s ease forwards;
 }
 
 html.motion .faq-panel {

@@ -22,14 +22,11 @@ export function Reveal({
       el.classList.add("is-in");
       return;
     }
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry?.isIntersecting) return;
-        el.classList.add("is-in");
-        observer.disconnect();
-      },
-      { rootMargin: "0px 0px -10% 0px" },
-    );
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry?.isIntersecting) return;
+      el.classList.add("is-in");
+      observer.disconnect();
+    });
     observer.observe(el);
     return () => observer.disconnect();
   }, []);

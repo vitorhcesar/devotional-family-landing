@@ -19,7 +19,7 @@ export function Different() {
           return (
             <li key={item.title}>
               <Reveal
-                delay={index * 0.08}
+                delay={index * 0.03}
                 className="flex h-full gap-3 rounded-2xl bg-white p-4 shadow-[0_12px_32px_-18px_rgba(12,76,181,0.35)] ring-1 ring-blue/10 sm:gap-5 sm:rounded-3xl sm:p-7"
               >
                 <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-sky text-blue-deep sm:size-12 sm:rounded-2xl">

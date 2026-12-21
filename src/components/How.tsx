@@ -34,7 +34,7 @@ export function How() {
           <ol className="relative grid list-none gap-6 sm:grid-cols-2 sm:gap-8 xl:grid-cols-4 xl:gap-6">
             {copy.how.steps.map((step, index) => (
               <li key={step.title}>
-                <Reveal delay={index * 0.1} className="flex h-full flex-col items-center text-center">
+                <Reveal delay={index * 0.04} className="flex h-full flex-col items-center text-center">
                   <span
                     aria-hidden="true"
                     className={`relative z-10 grid size-11 place-items-center rounded-full text-lg font-extrabold shadow-[0_10px_24px_-8px_rgba(5,20,60,0.7)] ring-4 ring-blue-deep sm:size-14 sm:text-2xl sm:ring-8 ${numberTones[index]}`}

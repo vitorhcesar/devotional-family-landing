@@ -21,7 +21,7 @@ export function PrintBind() {
             {copy.printBind.steps.map((step, index) => (
               <li key={step.title}>
                 <Reveal
-                  delay={index * 0.08}
+                  delay={index * 0.03}
                   className="flex items-start gap-3 rounded-2xl bg-white p-4 shadow-[0_10px_28px_-16px_rgba(12,76,181,0.35)] ring-1 ring-blue/10 sm:gap-4 sm:rounded-3xl sm:p-5"
                 >
                   <span
