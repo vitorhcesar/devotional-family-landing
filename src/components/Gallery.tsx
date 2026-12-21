@@ -183,7 +183,7 @@ export function Gallery({ shots, className }: { shots: readonly Shot[]; classNam
 
   return (
     <>
-      <ul className={cn("grid grid-cols-2 gap-4", className)}>
+      <ul className={cn("grid grid-cols-2 gap-3 sm:gap-4", className)}>
         {shots.map((shot, i) => (
           <li key={shot.src}>
             <button

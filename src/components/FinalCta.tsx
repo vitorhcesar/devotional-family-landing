@@ -43,11 +43,11 @@ export function FinalCta() {
         <Title id="final-titulo" className="text-white">
           {copy.finalCta.title}
         </Title>
-        <p className="mt-6 max-w-2xl text-pretty text-xl leading-relaxed text-white/90 sm:text-2xl">
+        <p className="mt-4 max-w-2xl text-pretty text-[15px] leading-relaxed text-white/90 sm:mt-6 sm:text-2xl">
           {copy.finalCta.text}
         </p>
 
-        <ol className="mt-8 flex w-full max-w-lg flex-wrap items-center justify-center gap-2" aria-label="Como fazer no dia a dia">
+        <ol className="mt-6 flex w-full max-w-lg flex-wrap items-center justify-center gap-2 sm:mt-8" aria-label="Como fazer no dia a dia">
           {copy.how.steps.map((step) => (
             <li
               key={step.title}
@@ -58,7 +58,7 @@ export function FinalCta() {
           ))}
         </ol>
 
-        <div className="mt-10 w-full sm:w-auto">
+        <div className="mt-8 w-full sm:mt-10 sm:w-auto">
           <BuyLink pulse discountBadge>
             {copy.finalCta.cta}
           </BuyLink>

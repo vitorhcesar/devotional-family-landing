@@ -16,7 +16,7 @@ export function How() {
           </Title>
         </Reveal>
 
-        <div className="relative mt-14">
+        <div className="relative mt-10 sm:mt-14">
           <svg aria-hidden="true" className="steps-svg pointer-events-none hidden xl:block" viewBox="0 0 100 2" preserveAspectRatio="none">
             <line x1="0" y1="1" x2="100" y2="1" stroke="rgba(255,255,255,0.3)" strokeWidth="2" vectorEffect="non-scaling-stroke" />
             <line
@@ -31,21 +31,21 @@ export function How() {
               pathLength="1"
             />
           </svg>
-          <ol className="relative grid list-none gap-8 sm:grid-cols-2 xl:grid-cols-4 xl:gap-6">
+          <ol className="relative grid list-none gap-6 sm:grid-cols-2 sm:gap-8 xl:grid-cols-4 xl:gap-6">
             {copy.how.steps.map((step, index) => (
               <li key={step.title}>
                 <Reveal delay={index * 0.1} className="flex h-full flex-col items-center text-center">
                   <span
                     aria-hidden="true"
-                    className={`relative z-10 grid size-14 place-items-center rounded-full text-2xl font-extrabold shadow-[0_10px_24px_-8px_rgba(5,20,60,0.7)] ring-8 ring-blue-deep ${numberTones[index]}`}
+                    className={`relative z-10 grid size-11 place-items-center rounded-full text-lg font-extrabold shadow-[0_10px_24px_-8px_rgba(5,20,60,0.7)] ring-4 ring-blue-deep sm:size-14 sm:text-2xl sm:ring-8 ${numberTones[index]}`}
                   >
                     {index + 1}
                   </span>
-                  <p className="mt-5 text-xl font-extrabold leading-snug">
+                  <p className="mt-3 text-base font-extrabold leading-snug sm:mt-5 sm:text-xl">
                     <span className="sr-only">Passo {index + 1}. </span>
                     {step.title}
                   </p>
-                  <p className="mt-2 max-w-xs text-base font-semibold leading-relaxed text-white/85">{step.text}</p>
+                  <p className="mt-1.5 max-w-xs text-sm font-semibold leading-relaxed text-white/85 sm:mt-2 sm:text-base">{step.text}</p>
                 </Reveal>
               </li>
             ))}
@@ -53,7 +53,7 @@ export function How() {
         </div>
 
         <Reveal>
-          <p className="mx-auto mt-14 max-w-3xl rounded-3xl bg-sun px-6 py-5 text-center text-xl font-extrabold leading-snug text-ink sm:text-2xl">
+          <p className="mx-auto mt-10 max-w-3xl rounded-2xl bg-sun px-5 py-4 text-center text-base font-extrabold leading-snug text-ink sm:mt-14 sm:rounded-3xl sm:px-6 sm:py-5 sm:text-2xl">
             {copy.how.close}
           </p>
         </Reveal>

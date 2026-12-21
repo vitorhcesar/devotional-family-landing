@@ -30,7 +30,7 @@ export function Faq() {
           <Eyebrow>Dúvidas</Eyebrow>
           <Title id="faq-titulo">Perguntas frequentes</Title>
         </Reveal>
-        <div className="mt-12 divide-y divide-blue/15 border-y border-blue/15" onKeyDown={onKeyDown}>
+        <div className="mt-8 divide-y divide-blue/15 border-y border-blue/15 sm:mt-12" onKeyDown={onKeyDown}>
           {copy.faq.map((item, index) => {
             const isOpen = open === index;
             return (
@@ -39,7 +39,7 @@ export function Faq() {
                   <button
                     id={`faq-button-${index}`}
                     type="button"
-                    className="flex min-h-14 w-full items-center justify-between gap-4 py-5 text-left text-lg font-extrabold md:text-xl"
+                    className="flex min-h-12 w-full items-center justify-between gap-4 py-4 text-left text-base font-extrabold sm:min-h-14 sm:py-5 sm:text-lg md:text-xl"
                     aria-expanded={isOpen}
                     aria-controls={`faq-panel-${index}`}
                     onClick={() => setOpen(isOpen ? null : index)}
@@ -60,7 +60,7 @@ export function Faq() {
                   data-open={isOpen ? "true" : "false"}
                 >
                   <div className="overflow-hidden" inert={isOpen ? undefined : true}>
-                    <p className="pb-5 text-lg leading-relaxed text-muted">{item.a}</p>
+                    <p className="pb-4 text-[15px] leading-relaxed text-muted sm:pb-5 sm:text-lg">{item.a}</p>
                   </div>
                 </div>
               </div>

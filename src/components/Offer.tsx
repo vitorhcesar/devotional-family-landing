@@ -35,7 +35,7 @@ export function Offer() {
         </Title>
       </Reveal>
 
-      <Reveal className="relative mt-12">
+      <Reveal className="relative mt-8 sm:mt-12">
         <article className="offer-card mx-auto max-w-5xl">
           {discount ? (
             <p className="offer-card-stamp">
@@ -44,8 +44,8 @@ export function Offer() {
             </p>
           ) : null}
 
-          <div className="grid gap-10 px-6 pt-12 pb-10 sm:px-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12 lg:py-12">
-            <div className="flex flex-col items-center gap-5 text-center">
+          <div className="grid gap-8 px-5 pt-10 pb-8 sm:gap-10 sm:px-10 sm:pt-12 sm:pb-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12 lg:py-12">
+            <div className="flex flex-col items-center gap-4 text-center sm:gap-5">
               <picture>
                 <source srcSet="/assets/livro-3d.webp" type="image/webp" />
                 <img
@@ -55,46 +55,46 @@ export function Offer() {
                   alt="Capa do Devocional Family, de Rayssa Pires."
                   loading="lazy"
                   decoding="async"
-                  className="float mx-auto block h-auto w-44 drop-shadow-[0_22px_28px_rgba(12,76,181,0.28)] sm:w-52"
+                  className="float mx-auto block h-auto w-36 drop-shadow-[0_22px_28px_rgba(12,76,181,0.28)] sm:w-52"
                 />
               </picture>
 
               {current ? (
                 <p className="flex flex-col items-center gap-1">
                   {discount ? (
-                    <span className="text-lg font-semibold text-muted line-through decoration-2">
+                    <span className="text-base font-semibold text-muted line-through decoration-2 sm:text-lg">
                       De {discount.from}
                     </span>
                   ) : null}
-                  <span className="text-5xl font-extrabold tracking-tight text-blue-deep sm:text-6xl">
+                  <span className="text-4xl font-extrabold tracking-tight text-blue-deep sm:text-6xl">
                     {current}
                   </span>
                 </p>
               ) : null}
 
-              <p className="max-w-xs text-lg font-semibold leading-snug text-muted">{copy.offer.note}</p>
+              <p className="max-w-xs text-base font-semibold leading-snug text-muted sm:text-lg">{copy.offer.note}</p>
             </div>
 
             <div>
-              <ul className="grid gap-3">
+              <ul className="grid gap-2.5 sm:gap-3">
                 {copy.offer.items.map((item) => (
-                  <li key={item} className="flex items-start gap-3 text-lg font-semibold leading-snug text-ink">
-                    <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-sun text-ink">
-                      <IconCheck className="size-4" />
+                  <li key={item} className="flex items-start gap-3 text-base font-semibold leading-snug text-ink sm:text-lg">
+                    <span className="mt-0.5 grid size-6 shrink-0 place-items-center rounded-full bg-sun text-ink sm:size-7">
+                      <IconCheck className="size-3.5 sm:size-4" />
                     </span>
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-6 rounded-2xl bg-sky px-4 py-3 text-base font-bold leading-snug text-blue-deep">
+              <p className="mt-5 rounded-2xl bg-sky px-4 py-3 text-sm font-bold leading-snug text-blue-deep sm:mt-6 sm:text-base">
                 {copy.offer.optional}
               </p>
-              <div className="offer-card-cta mt-8">
+              <div className="offer-card-cta mt-6 sm:mt-8">
                 <BuyLink discountBadge className="w-full">
                   {copy.offer.cta}
                 </BuyLink>
               </div>
-              <p className="mt-5 inline-flex rounded-full bg-butter px-4 py-2 text-base font-extrabold text-ink">
+              <p className="mt-4 inline-flex rounded-full bg-butter px-4 py-2 text-sm font-extrabold text-ink sm:mt-5 sm:text-base">
                 {copy.offer.guarantee}
               </p>
             </div>

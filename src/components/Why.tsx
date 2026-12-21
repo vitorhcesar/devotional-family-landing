@@ -12,7 +12,7 @@ export function Why() {
         <Title id="porque-titulo" className="text-white">
           {copy.why.title}
         </Title>
-        <p className="mx-auto mt-6 max-w-3xl text-pretty text-center text-xl leading-relaxed text-white/90 sm:text-2xl">
+        <p className="mx-auto mt-4 max-w-3xl text-pretty text-center text-[15px] leading-relaxed text-white/90 sm:mt-6 sm:text-2xl">
           {copy.why.text}
         </p>
       </Reveal>

@@ -4,7 +4,7 @@ import { checkoutHref } from "../lib/attribution";
 import { cn } from "../lib/cn";
 
 /** Espaçamento vertical compartilhado entre blocos da landing. */
-export const sectionSpacingClass = "px-5 py-16 sm:px-8 md:py-24";
+export const sectionSpacingClass = "px-5 py-12 sm:px-8 sm:py-16 md:py-24";
 
 export function Section({
   id,
@@ -29,7 +29,7 @@ export function Eyebrow({ children, light = false }: { children: ReactNode; ligh
   return (
     <p
       className={cn(
-        "mx-auto mb-5 w-fit rounded-full px-4 py-1.5 text-center text-xs font-extrabold uppercase tracking-[0.14em] sm:text-sm",
+        "mx-auto mb-4 w-fit rounded-full px-3.5 py-1.5 text-center text-[11px] font-extrabold uppercase tracking-[0.14em] sm:mb-5 sm:px-4 sm:text-sm",
         light ? "bg-white/15 text-white" : "bg-blue/10 text-blue-deep",
       )}
     >
@@ -43,7 +43,7 @@ export function Title({ id, children, className }: { id?: string; children: Reac
     <h2
       id={id}
       className={cn(
-        "text-balance text-center text-[2rem] font-extrabold leading-[1.08] tracking-tight sm:text-5xl",
+        "text-balance text-center text-[1.65rem] font-extrabold leading-[1.15] tracking-tight sm:text-5xl sm:leading-[1.08]",
         className,
       )}
     >
@@ -56,7 +56,7 @@ export function Lead({ children, className }: { children: ReactNode; className?:
   return (
     <p
       className={cn(
-        "mx-auto mt-5 max-w-3xl text-pretty text-center text-lg leading-relaxed text-muted sm:text-xl",
+        "mx-auto mt-4 max-w-3xl text-pretty text-center text-[15px] leading-relaxed text-muted sm:mt-5 sm:text-xl",
         className,
       )}
     >
@@ -80,7 +80,7 @@ export function Seal({ children, tone = "blue" }: { children: ReactNode; tone?: 
   return (
     <li
       className={cn(
-        "inline-flex max-w-full items-center rounded-full px-4 py-2 text-left text-sm font-bold leading-snug sm:text-base",
+        "inline-flex max-w-full items-center rounded-full px-3.5 py-1.5 text-left text-sm font-bold leading-snug sm:px-4 sm:py-2 sm:text-base",
         sealTones[tone],
       )}
     >

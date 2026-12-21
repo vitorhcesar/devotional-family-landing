@@ -50,14 +50,14 @@ function Count({ value }: { value: number }) {
 
 export function Stats() {
   return (
-    <section aria-label="Números do devocional" className="bg-navy px-5 py-10 text-white sm:px-8 md:py-12">
-      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-8 md:grid-cols-4">
+    <section aria-label="Números do devocional" className="bg-navy px-5 py-8 text-white sm:px-8 sm:py-10 md:py-12">
+      <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-6 sm:gap-8 md:grid-cols-4">
         {copy.stats.map((stat) => (
           <li key={stat.label} className="text-center">
-            <p className="text-4xl font-extrabold tracking-tight text-sun sm:text-5xl">
+            <p className="text-3xl font-extrabold tracking-tight text-sun sm:text-5xl">
               <Count value={stat.value} />
             </p>
-            <p className="mt-2 text-sm font-semibold text-white/85 sm:text-base">{stat.label}</p>
+            <p className="mt-1.5 text-xs font-semibold text-white/85 sm:mt-2 sm:text-base">{stat.label}</p>
           </li>
         ))}
       </ul>
