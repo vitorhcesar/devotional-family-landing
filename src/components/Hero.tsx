@@ -80,7 +80,7 @@ export function Hero() {
                 aria-hidden="true"
                 width={497}
                 height={662}
-                loading="eager"
+                loading="lazy"
                 decoding="async"
                 className="absolute top-1/2 left-1/2 hidden w-[44%] rounded-2xl shadow-[0_24px_50px_-16px_rgba(5,20,60,0.6)] lg:block"
                 style={{
@@ -89,7 +89,11 @@ export function Hero() {
               />
             ))}
             <picture className="relative z-10 mx-auto block w-[9.5rem] sm:w-[12rem] lg:absolute lg:inset-x-0 lg:bottom-0 lg:w-[74%]">
-              <source srcSet="/assets/livro-3d.webp" type="image/webp" />
+              <source
+                type="image/webp"
+                srcSet="/assets/livro-3d-480.webp 480w, /assets/livro-3d-720.webp 720w, /assets/livro-3d.webp 900w"
+                sizes="(min-width: 1024px) 24rem, (min-width: 640px) 12rem, 9.5rem"
+              />
               <img
                 src="/assets/livro-3d.png"
                 width={900}

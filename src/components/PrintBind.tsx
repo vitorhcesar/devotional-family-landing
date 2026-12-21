@@ -47,7 +47,11 @@ export function PrintBind() {
             className="pointer-events-none absolute inset-x-[8%] top-[12%] -z-10 h-[68%] rounded-full bg-[radial-gradient(circle,rgba(255,212,0,0.55),rgba(255,212,0,0.2)_46%,transparent_70%)] blur-2xl"
           />
           <picture>
-            <source srcSet="/assets/livro-3d.webp" type="image/webp" />
+            <source
+              type="image/webp"
+              srcSet="/assets/livro-3d-480.webp 480w, /assets/livro-3d-720.webp 720w, /assets/livro-3d.webp 900w"
+              sizes="(min-width: 1024px) 26rem, 85vw"
+            />
             <img
               src="/assets/livro-3d.png"
               width={900}

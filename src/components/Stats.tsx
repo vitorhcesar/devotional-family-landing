@@ -1,12 +1,16 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { copy } from "../content/landing";
 
 /** Número que sobe até o valor final quando entra na tela (com movimento permitido). */
 function Count({ value }: { value: number }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const [current, setCurrent] = useState(() =>
-    document.documentElement.classList.contains("motion") ? 0 : value,
-  );
+  // Começa com o valor final, igual ao HTML pré-renderizado (sem divergência na hidratação).
+  const [current, setCurrent] = useState(value);
+
+  // Antes da pintura, zera o número se o movimento for permitido. Não há piscada.
+  useLayoutEffect(() => {
+    if (document.documentElement.classList.contains("motion")) setCurrent(0);
+  }, []);
 
   useEffect(() => {
     const el = ref.current;

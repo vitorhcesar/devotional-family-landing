@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { PRICE } from "./config";
+import { CHECKOUT_URL, PRICE, SITE_URL } from "./config";
 import { copy } from "./content/landing";
 import { Audience } from "./components/Audience";
 import { Author } from "./components/Author";
@@ -28,13 +28,16 @@ function JsonLd() {
     "@type": "Product",
     name: "Devocional Family",
     description: copy.hero.sub,
-    image: "/images/og-capa.jpg",
+    image: `${SITE_URL}/images/og-capa.jpg`,
+    url: `${SITE_URL}/`,
     brand: { "@type": "Person", name: "Rayssa Pires" },
     inLanguage: "pt-BR",
     offers: {
       "@type": "Offer",
+      url: CHECKOUT_URL,
       priceCurrency: "BRL",
       price: PRICE.toFixed(2),
+      availability: "https://schema.org/InStock",
     },
   };
 

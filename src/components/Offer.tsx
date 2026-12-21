@@ -46,7 +46,11 @@ export function Offer() {
           <div className="grid gap-8 px-5 pt-10 pb-8 sm:gap-10 sm:px-10 sm:pt-12 sm:pb-10 lg:grid-cols-[0.8fr_1.2fr] lg:items-center lg:gap-12 lg:py-12">
             <div className="flex flex-col items-center gap-4 text-center sm:gap-5">
               <picture>
-                <source srcSet="/assets/livro-3d.webp" type="image/webp" />
+                <source
+                  type="image/webp"
+                  srcSet="/assets/livro-3d-480.webp 480w, /assets/livro-3d-720.webp 720w, /assets/livro-3d.webp 900w"
+                  sizes="(min-width: 640px) 13rem, 9rem"
+                />
                 <img
                   src="/assets/livro-3d.png"
                   width={900}

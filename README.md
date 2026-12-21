@@ -17,6 +17,8 @@ bun run build
 
 A Vercel detecta o Vite. O resultado fica na pasta `dist`.
 
+O build também pré-renderiza a página: o HTML de `dist/index.html` já traz o conteúdo, e o JavaScript só hidrata. O script fica em `scripts/prerender.mjs` e o ponto de entrada do servidor em `src/entry-server.tsx`.
+
 ## Configuração
 
 Os preços e o link de compra ficam em `src/config.ts`:

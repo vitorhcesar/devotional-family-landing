@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://devocional-family.vitorhcesar.com.br/sitemap.xml

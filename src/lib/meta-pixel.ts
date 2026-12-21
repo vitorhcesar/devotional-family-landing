@@ -5,6 +5,8 @@
  * InitiateCheckout e Purchase ficam só no checkout dedicado da loja.
  */
 
+import { PRICE } from "../config";
+
 export const DEFAULT_META_PIXEL_ID = "1778024929961093";
 export const META_PIXEL_SCRIPT_URL = "https://connect.facebook.net/en_US/fbevents.js";
 export const CONSENT_STORAGE_KEY = "devocional-family-cookies";
@@ -15,7 +17,7 @@ export const VIEW_CONTENT = {
   content_ids: [PRODUCT_ID],
   content_type: "product",
   content_name: "Devocional Family - 1 Pedro",
-  value: 27,
+  value: PRICE ?? 0,
   currency: "BRL",
 } as const;
 
