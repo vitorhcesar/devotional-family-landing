@@ -860,10 +860,10 @@ html.motion .gallery-dialog.is-ready .gallery-track {
 
 html.motion .reveal {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translateY(18px);
   transition:
-    opacity 0.28s cubic-bezier(0.19, 1, 0.22, 1),
-    transform 0.28s cubic-bezier(0.19, 1, 0.22, 1);
+    opacity 0.4s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.4s cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 html.motion .reveal.is-in {
